@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Phil Cote</title>
+  <!-- Figma: Screens → About Page (366:1817). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components/nav.css">
+  <link rel="stylesheet" href="css/components/content.css">
+  <link rel="stylesheet" href="css/components/timeline.css">
+  <script src="js/site-nav.js"></script>
+  <script src="js/timeline.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <site-nav root=""></site-nav>
+
+  <main id="main">
+
+    <!-- ── HERO ─────────────────────────────────────────── -->
+    <header class="case-hero">
+      <div class="case-hero-text">
+        <ul class="tags" role="list">
+          <li class="tag">UX Designer</li>
+          <li class="tag">Artist</li>
+          <li class="tag">MFA Candidate, SVA Interaction Design</li>
+        </ul>
+        <h1>Phil Cote</h1>
+        <p>Designer located in NYC, finding the sweet spot between creativity and practicality. Twenty years as a visual artist and collaborator, fifteen in art handling and client service, four on lean product teams. Now an MFA candidate in Interaction Design at SVA.</p>
+        <div class="actions">
+          <!-- TODO: no contact address or resume file in the repo yet. -->
+          <a class="button" href="#">Get in touch</a>
+          <a class="button secondary" href="#">Download resume (PDF)</a>
+        </div>
+      </div>
+      <div class="case-hero-media">
+        <div class="img-frame portrait">
+          <img src="about/headshot.jpg" width="960" height="960" alt="Phil Cote, smiling, in a black and white portrait.">
+        </div>
+      </div>
+    </header>
+
+    <!-- ── CAREER TIMELINE ──────────────────────────────── -->
+    <section class="wide-section" aria-labelledby="career-timeline">
+      <h2 class="section-label" id="career-timeline">Career Timeline</h2>
+      <p class="tl-claim">In one way or another, I've been building things since 2005.</p>
+      <p class="tl-support">Art, art handling, and product design ran side by side. Select any span to see what I carried from it.</p>
+
+      <div class="tags tl-filters" role="group" aria-label="Show">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="art" aria-pressed="false">Art &amp; Design</button>
+        <button type="button" data-filter="work" aria-pressed="false">Work</button>
+        <button type="button" data-filter="edu" aria-pressed="false">Education &amp; Life</button>
+      </div>
+
+      <div class="timeline-scroll">
+      <div class="timeline">
+
+        <div class="tl-lane tl-lane--art">
+          <p class="tl-lane-label">Art &amp; Design</p>
+          <div class="tl-year" style="--year: 2006" role="img" aria-label="2006: 1 group show (1st group show)"><span class="tl-note">1st group show</span><span class="tl-leader"></span><span class="tl-dots"><span class="tl-dot tl-dot--group"></span></span></div>
+          <div class="tl-year" style="--year: 2007" role="img" aria-label="2007: 4 Bobo shows"><span class="tl-dots"><span class="tl-dot tl-dot--bobo"></span><span class="tl-dot tl-dot--bobo"></span><span class="tl-dot tl-dot--bobo"></span><span class="tl-dot tl-dot--bobo"></span></span></div>
+          <div class="tl-year tl-year--low" style="--year: 2008" role="img" aria-label="2008: 1 group show, 7 Bobo shows (1st NY show)"><span class="tl-note">1st NY show</span><span class="tl-leader"></span><span class="tl-dots"><span class="tl-dot tl-dot--bobo"></span><span class="tl-dot tl-dot--bobo"></span><span class="tl-dot tl-dot--bobo"></span><span class="tl-dot tl-dot--bobo"></span><span class="tl-dot tl-dot--bobo"></span><span class="tl-dot tl-dot--bobo"></span><span class="tl-dot tl-dot--bobo"></span><span class="tl-dot tl-dot--group"></span></span></div>
+          <div class="tl-year" style="--year: 2009" role="img" aria-label="2009: 2 group shows"><span class="tl-dots"><span class="tl-dot tl-dot--group"></span><span class="tl-dot tl-dot--group"></span></span></div>
+          <div class="tl-year" style="--year: 2010" role="img" aria-label="2010: 1 group show"><span class="tl-dots"><span class="tl-dot tl-dot--group"></span></span></div>
+          <div class="tl-year" style="--year: 2011" role="img" aria-label="2011: 2 group shows"><span class="tl-dots"><span class="tl-dot tl-dot--group"></span><span class="tl-dot tl-dot--group"></span></span></div>
+          <div class="tl-year" style="--year: 2012" role="img" aria-label="2012: 3 group shows"><span class="tl-dots"><span class="tl-dot tl-dot--group"></span><span class="tl-dot tl-dot--group"></span><span class="tl-dot tl-dot--group"></span></span></div>
+          <div class="tl-year" style="--year: 2013" role="img" aria-label="2013: 3 group shows"><span class="tl-dots"><span class="tl-dot tl-dot--group"></span><span class="tl-dot tl-dot--group"></span><span class="tl-dot tl-dot--group"></span></span></div>
+          <div class="tl-year" style="--year: 2014" role="img" aria-label="2014: 1 solo show, 1 publication (1st solo show)"><span class="tl-note">1st solo show</span><span class="tl-leader"></span><span class="tl-dots"><span class="tl-dot tl-dot--solo"></span><span class="tl-dot tl-dot--publication"></span></span></div>
+          <div class="tl-year" style="--year: 2015" role="img" aria-label="2015: 1 group show"><span class="tl-dots"><span class="tl-dot tl-dot--group"></span></span></div>
+          <div class="tl-year tl-year--low" style="--year: 2016" role="img" aria-label="2016: 2 Bobo shows (Gavin Brown)"><span class="tl-note">Gavin Brown</span><span class="tl-leader"></span><span class="tl-dots"><span class="tl-dot tl-dot--bobo"></span><span class="tl-dot tl-dot--bobo"></span></span></div>
+          <div class="tl-year" style="--year: 2017" role="img" aria-label="2017: 1 Bobo show"><span class="tl-dots"><span class="tl-dot tl-dot--bobo"></span></span></div>
+          <div class="tl-year" style="--year: 2020" role="img" aria-label="2020: 1 Bobo show"><span class="tl-dots"><span class="tl-dot tl-dot--bobo"></span></span></div>
+          <div class="tl-year" style="--year: 2021" role="img" aria-label="2021: 1 solo show (2nd solo show)"><span class="tl-note">2nd solo show</span><span class="tl-leader"></span><span class="tl-dots"><span class="tl-dot tl-dot--solo"></span></span></div>
+          <div class="tl-year" style="--year: 2022" role="img" aria-label="2022: 1 Bobo show"><span class="tl-dots"><span class="tl-dot tl-dot--bobo"></span></span></div>
+          <button class="tl-span tl-span--art" type="button" style="--from: 2007; --to: 2027; --row: 0" data-detail="bobo" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">Bobo, co-founder</span> <span class="tl-span-dates">2007 – now</span></span>
+          </button>
+          <button class="tl-span tl-span--art" type="button" style="--from: 2005.5; --to: 2006.95; --row: 1" data-detail="paint-co" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">Paint Co</span> <span class="tl-span-dates">2005 – 06</span></span>
+          </button>
+        </div>
+
+        <div class="tl-lane tl-lane--axis">
+          <div class="tl-axis" aria-hidden="true"></div>
+          <ol class="tl-years" aria-hidden="true">
+            <li class="tl-at" style="--at: 2005">2005</li>
+            <li class="tl-at" style="--at: 2006">2006</li>
+            <li class="tl-at" style="--at: 2007">2007</li>
+            <li class="tl-at" style="--at: 2008">2008</li>
+            <li class="tl-at" style="--at: 2009">2009</li>
+            <li class="tl-at" style="--at: 2010">2010</li>
+            <li class="tl-at" style="--at: 2011">2011</li>
+            <li class="tl-at" style="--at: 2012">2012</li>
+            <li class="tl-at" style="--at: 2013">2013</li>
+            <li class="tl-at" style="--at: 2014">2014</li>
+            <li class="tl-at" style="--at: 2015">2015</li>
+            <li class="tl-at" style="--at: 2016">2016</li>
+            <li class="tl-at" style="--at: 2017">2017</li>
+            <li class="tl-at" style="--at: 2018">2018</li>
+            <li class="tl-at" style="--at: 2019">2019</li>
+            <li class="tl-at" style="--at: 2020">2020</li>
+            <li class="tl-at" style="--at: 2021">2021</li>
+            <li class="tl-at" style="--at: 2022">2022</li>
+            <li class="tl-at" style="--at: 2023">2023</li>
+            <li class="tl-at" style="--at: 2024">2024</li>
+            <li class="tl-at" style="--at: 2025">2025</li>
+            <li class="tl-at" style="--at: 2026">2026</li>
+          </ol>
+          <span class="tl-at tl-marker tl-marker--place" style="--at: 2006.42">Philadelphia</span>
+          <span class="tl-at tl-marker tl-marker--place" style="--at: 2013.71">New York</span>
+          <span class="tl-at tl-marker tl-marker--covid" style="--at: 2020.2">COVID-19</span>
+          <span class="tl-at tl-today-line" style="--at: 2026.95" aria-hidden="true"></span>
+          <span class="tl-at tl-marker tl-marker--today" style="--at: 2026.95">Today</span>
+        </div>
+
+        <div class="tl-lane tl-lane--work">
+          <p class="tl-lane-label">Work</p>
+          <button class="tl-span tl-span--work" type="button" style="--from: 2005.5; --to: 2006.95; --row: 0" data-detail="commercial-painting" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">Commercial painting</span> <span class="tl-span-dates">2005 – 06</span></span>
+          </button>
+          <button class="tl-span tl-span--work" type="button" style="--from: 2013; --to: 2016.95; --row: 0" data-detail="freelance-2013" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">Freelance</span> <span class="tl-span-dates">2013 – 16</span></span>
+          </button>
+          <button class="tl-span tl-span--work" type="button" style="--from: 2018.17; --to: 2020.17; --row: 0" data-detail="paula-cooper" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">Paula Cooper Gallery</span> <span class="tl-span-dates">2018 – 20</span></span>
+          </button>
+          <button class="tl-span tl-span--work" type="button" style="--from: 2007.17; --to: 2008.62; --row: 1" data-detail="artex" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">Artex</span> <span class="tl-span-dates">2007 – 08</span></span>
+          </button>
+          <button class="tl-span tl-span--work" type="button" style="--from: 2009.5; --to: 2013.79; --row: 1" data-detail="mambo-movers" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">Mambo Movers</span> <span class="tl-span-dates">2009 – 13</span></span>
+          </button>
+          <button class="tl-span tl-span--work" type="button" style="--from: 2014.08; --to: 2014.79; --row: 1" data-detail="sothebys" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">Sotheby&#x27;s</span> <span class="tl-span-dates">2014</span></span>
+          </button>
+          <button class="tl-span tl-span--work" type="button" style="--from: 2016.79; --to: 2018; --row: 1" data-detail="red-hook-crating" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">Red Hook Crating</span> <span class="tl-span-dates">2016 – 18</span></span>
+          </button>
+          <button class="tl-span tl-span--work" type="button" style="--from: 2021.79; --to: 2024.79; --row: 1" data-detail="cover-whale" aria-pressed="true">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">Cover Whale</span> <span class="tl-span-dates">2021 – 24</span></span>
+          </button>
+          <button class="tl-span tl-span--work" type="button" style="--from: 2008.7; --to: 2009.5; --row: 2" data-detail="freelance-2008" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">Freelance</span> <span class="tl-span-dates">2008 – 09</span></span>
+          </button>
+          <button class="tl-span tl-span--work" type="button" style="--from: 2016.17; --to: 2016.79; --row: 2" data-detail="maquette" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">Maquette</span> <span class="tl-span-dates">2016</span></span>
+          </button>
+          <button class="tl-span tl-span--work" type="button" style="--from: 2021.17; --to: 2021.79; --row: 2" data-detail="cabana" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">Cabana</span> <span class="tl-span-dates">2021</span></span>
+          </button>
+        </div>
+
+        <div class="tl-lane tl-lane--edu">
+          <p class="tl-lane-label">Education<br>&amp; Life</p>
+          <button class="tl-span tl-span--edu" type="button" style="--from: 2005; --to: 2005.45; --row: 0" data-detail="risd" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">RISD, BFA</span> <span class="tl-span-dates">2001 – 05</span></span>
+          </button>
+          <button class="tl-span tl-span--edu" type="button" style="--from: 2020.83; --to: 2021.12; --row: 0" data-detail="general-assembly" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">General Assembly</span> <span class="tl-span-dates">2020 – 21</span></span>
+          </button>
+          <button class="tl-span tl-span--life" type="button" style="--from: 2024.79; --to: 2025.67; --row: 0" data-detail="caregiving" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">Caregiving</span> <span class="tl-span-dates">2024 – 25</span></span>
+          </button>
+          <button class="tl-span tl-span--edu" type="button" style="--from: 2025.67; --to: 2027; --row: 1" data-detail="sva" aria-pressed="false">
+            <span class="tl-bar"></span>
+            <span class="tl-span-label"><span class="tl-span-name">SVA, MFA IxD</span> <span class="tl-span-dates">2025 – now</span></span>
+          </button>
+        </div>
+
+        <span class="tl-at tl-covid-line" style="--at: 2020.2" aria-hidden="true"></span>
+      </div>
+      </div>
+
+      <ul class="tl-legend" role="list">
+        <li><span class="tl-dot tl-dot--solo"></span>Solo show</li>
+        <li><span class="tl-dot tl-dot--group"></span>Group show</li>
+        <li><span class="tl-dot tl-dot--bobo"></span>Bobo show</li>
+        <li><span class="tl-dot tl-dot--publication"></span>Publication</li>
+        <li><span class="tl-swatch tl-swatch--work"></span>Work</li>
+        <li><span class="tl-swatch tl-swatch--edu"></span>Education</li>
+        <li><span class="tl-swatch tl-swatch--life"></span>Life</li>
+      </ul>
+
+      <div class="tl-detail" aria-live="polite">
+        <div class="tl-detail-summary">
+          <p class="section-label">Oct 2021 – Oct 2024 · New York</p>
+          <h3>Cover Whale</h3>
+          <p>Senior UX Designer at an insurtech startup. Redesigned the agent-facing platform alongside a full backend rebuild.</p>
+          <ul class="tags" role="list">
+            <li class="tag">Insurtech</li>
+            <li class="tag">Dashboards</li>
+            <li class="tag">Onboarding</li>
+            <li class="tag">Forms</li>
+          </ul>
+        </div>
+        <div class="tl-detail-projects">
+          <div class="entry">
+            <h4 class="entry-label">Architecture &amp; dashboard</h4>
+            <p>Owned front-end design for the platform rebuild and acted as UX liaison between the vendor team and internal stakeholders. The proof of concept helped secure Series A, and the front end ran 6 weeks ahead of the backend.</p>
+          </div>
+          <div class="entry">
+            <h4 class="entry-label">Submission form</h4>
+            <p>Optimized the agent submission form alongside the backend switch to cut processing time and flag ineligible risks earlier through underwriting automation.</p>
+          </div>
+          <div class="entry">
+            <h4 class="entry-label">Agency onboarding</h4>
+            <p>Redesigned agency and agent appointment with compliance experts. Admin work dropped 30% in the first month after launch, and 20 new agencies brought in about $1.2M in revenue.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SELECTED PRESS ───────────────────────────────── -->
+    <section class="wide-section" aria-labelledby="selected-press">
+      <h2 class="section-label" id="selected-press">Selected Press</h2>
+      <ul class="press-list" role="list">
+        <li class="entry">
+          <h3 class="entry-label">Artforum</h3>
+          <p>“Bobo’s on 27th” — Foxy Production, New York, 2008</p>
+        </li>
+        <li class="entry">
+          <h3 class="entry-label">Artforum</h3>
+          <p>“Fükengrüven” — Derosia, Philadelphia, 2012</p>
+        </li>
+        <li class="entry">
+          <h3 class="entry-label">Derosia</h3>
+          <p>Fresh Breath, Adhesives, and Carbonation — solo show, 2014</p>
+        </li>
+        <li class="entry">
+          <h3 class="entry-label">Hyperallergic</h3>
+          <p>“Cut, Paste, and Blossom” — Umpawaug’s Bloom, 2015</p>
+        </li>
+        <li class="entry">
+          <h3 class="entry-label">Art Observed</h3>
+          <p>“Goulding the Lolly” — Gavin Brown’s Enterprise, 2016</p>
+        </li>
+        <li class="entry">
+          <h3 class="entry-label">VICE</h3>
+          <p>“Reality Unfolds in an Art Collective’s Sculptural Worlds” — on Bobo</p>
+        </li>
+        <li class="entry">
+          <h3 class="entry-label">Massimo De Carlo</h3>
+          <p>Junque, curated by Jamian Juliano-Villani — London, 2020</p>
+        </li>
+        <li class="entry">
+          <h3 class="entry-label">Hesse Flatow</h3>
+          <p>Almost Everything — solo show, 2021</p>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+</body>
+</html>

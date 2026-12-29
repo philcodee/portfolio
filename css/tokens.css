@@ -1,0 +1,360 @@
+/* ============================================================
+   TOKENS
+   Generated from the Figma file "Portfolio Website Redesign":
+   variable collections Primitives, Color and Layout, plus the
+   local text styles, the focus/ring effect style and the
+   Pattern/Dither 45% paint style.
+
+   Names follow Figma: color/bg/page → --color-bg-page,
+   space/24 → --space-24. Semantic tokens alias primitives, as
+   they do in Figma. Components should use the semantic tokens,
+   not the primitives.
+
+   Fonts load from Google Fonts with a <link> in each page's
+   <head>, not from here.
+   ============================================================ */
+
+:root {
+
+  /* ── PRIMITIVES: COLOR ─────────────────────────────────────
+     Every ramp runs 10 (lightest) to 100 (darkest), with base
+     as the anchor between 50 and 60. */
+
+  --black: #000000;
+  --white: #ffffff;
+
+  --gray-10:   #e5e5e5;
+  --gray-20:   #b9b9b9;
+  --gray-30:   #979797;
+  --gray-40:   #747474;
+  --gray-50:   #515151;
+  --gray-base: #2e2e2e;
+  --gray-60:   #262626;
+  --gray-70:   #1f1f1f;
+  --gray-80:   #171717;
+  --gray-90:   #0f0f0f;
+  --gray-100:  #090909;
+
+  --cool-10:   #d2d4d3;
+  --cool-20:   #b4b7b5;
+  --cool-30:   #8f9491;
+  --cool-40:   #6a706c;
+  --cool-50:   #444c47;
+  --cool-base: #1f2822;
+  --cool-60:   #1a211c;
+  --cool-70:   #151b17;
+  --cool-80:   #101411;
+  --cool-90:   #0a0d0b;
+  --cool-100:  #060807;
+
+  --warm-10:   #d7d4d1;
+  --warm-20:   #bcb7b3;
+  --warm-30:   #9a938d;
+  --warm-40:   #786f67;
+  --warm-50:   #574b41;
+  --warm-base: #35271b;
+  --warm-60:   #2c2117;
+  --warm-70:   #231a12;
+  --warm-80:   #1b140e;
+  --warm-90:   #120d09;
+  --warm-100:  #0b0805;
+
+  --red-10:   #fcdede;
+  --red-20:   #fbc8c8;
+  --red-30:   #f9acac;
+  --red-40:   #f69090;
+  --red-50:   #f47575;
+  --red-base: #f25959;
+  --red-60:   #ca4a4a;
+  --red-70:   #a13b3b;
+  --red-80:   #792d2d;
+  --red-90:   #511e1e;
+  --red-100:  #301212;
+
+  --yellow-10:   #fcf2de;
+  --yellow-20:   #fbe9c8;
+  --yellow-30:   #f9deac;
+  --yellow-40:   #f6d290;
+  --yellow-50:   #f4c775;
+  --yellow-base: #f2bc59;
+  --yellow-60:   #ca9d4a;
+  --yellow-70:   #a17d3b;
+  --yellow-80:   #795e2d;
+  --yellow-90:   #513f1e;
+  --yellow-100:  #302612;
+
+  --green-10:   #d4f9e3;
+  --green-20:   #b7f5d1;
+  --green-30:   #94f0ba;
+  --green-40:   #70eaa3;
+  --green-50:   #4ce58c;
+  --green-base: #28e075;
+  --green-60:   #21bb62;
+  --green-70:   #1b954e;
+  --green-80:   #14703b;
+  --green-90:   #0d4b27;
+  --green-100:  #082d17;
+
+  --blue-10:   #dee3fc;
+  --blue-20:   #c8d0fb;
+  --blue-30:   #acb9f9;
+  --blue-40:   #90a1f6;
+  --blue-50:   #758af4;
+  --blue-base: #5972f2;
+  --blue-60:   #4a5fca;
+  --blue-70:   #3b4ca1;
+  --blue-80:   #2d3979;
+  --blue-90:   #1e2651;
+  --blue-100:  #121730;
+
+  --purple-10:   #efdefc;
+  --purple-20:   #e4c8fb;
+  --purple-30:   #d6acf9;
+  --purple-40:   #c890f6;
+  --purple-50:   #bb75f4;
+  --purple-base: #ad59f2;
+  --purple-60:   #904aca;
+  --purple-70:   #733ba1;
+  --purple-80:   #572d79;
+  --purple-90:   #3a1e51;
+  --purple-100:  #231230;
+
+
+  /* ── SEMANTIC: COLOR ─────────────────────────────────────── */
+
+  --color-bg-page:        var(--gray-10);
+  --color-bg-surface:     var(--white);
+  --color-bg-inverse:     var(--black);
+  --color-bg-dark:        var(--gray-80);
+  --color-bg-stripe:      var(--gray-10);
+  --color-bg-placeholder: var(--gray-20);
+
+  --color-text-primary:   var(--black);
+  --color-text-inverse:   var(--white);
+  --color-text-muted:     var(--gray-base);
+  /* color/text/placeholder. gray/50 is 7.94:1 on white:
+     readable, but still clearly lighter than typed text. */
+  --color-text-placeholder: var(--gray-50);
+
+  --color-border-default: var(--black);
+  --color-border-dark:    var(--gray-base);
+  --color-border-inverse: var(--white);
+
+  --color-brand-cool:     var(--cool-70);
+  --color-brand-warm:     var(--warm-base);
+
+  --color-accent-red:     var(--red-base);
+  --color-accent-yellow:  var(--yellow-base);
+  --color-accent-green:   var(--green-base);
+  --color-accent-blue:    var(--blue-base);
+  --color-accent-purple:  var(--purple-base);
+
+
+  /* ── BORDERS ───────────────────────────────────────────────
+     Widths only. The old stylesheet's --border and
+     --border-heavy were full shorthands ("3px solid #000"), so
+     these take a -width suffix: a rule copied across unchanged
+     then fails loudly instead of quietly drawing no border.
+     Write borders as: var(--border-width-default) solid
+     var(--color-border-default). */
+
+  --border-width-heavy:   6px;  /* section rules, hero, panels  */
+  --border-width-stage:   4px;  /* lifecycle stages              */
+  --border-width-default: 3px;  /* boxes, cards, inputs, images  */
+  --border-width-thin:    2px;  /* tags, entry labels, dot nav   */
+
+  /* Inputs, selects, textareas and fieldsets. */
+  --border-width-field: var(--border-width-thin);
+
+  /* The rule between page sections, and <hr>. */
+  --border-width-section: var(--border-width-default);
+
+  --radius-default: 4px;
+
+
+  /* ── SPACING ───────────────────────────────────────────────
+     Named by pixel value, set in rem so it scales with the
+     user's font size. */
+
+  --space-4:   0.25rem;
+  --space-8:   0.5rem;
+  --space-12:  0.75rem;
+  --space-16:  1rem;
+  --space-20:  1.25rem;
+  --space-24:  1.5rem;
+  --space-28:  1.75rem;
+  --space-32:  2rem;
+  --space-40:  2.5rem;
+  --space-48:  3rem;
+  --space-56:  3.5rem;
+  --space-64:  4rem;
+  --space-80:  5rem;
+  --space-96:  6rem;
+  --space-112: 7rem;
+  --space-160: 10rem;
+  --space-240: 15rem;
+  --space-320: 20rem;
+
+
+  /* ── LAYOUT ────────────────────────────────────────────────
+     One side padding for the whole site, scaled to the screen:
+     5% of its width, never under 20px or over 160px. Every
+     full-width row (nav, hero, outcomes, split panels) uses it
+     for its left and right edges, and the reading column never comes
+     closer to the screen edge than it. No frame, no breakpoint:
+     390 → 20, 1440 → 72, 1720 → 86, 2560 → 128. */
+
+  --content-width: 52.25rem;                /* 836px: the reading column; headings, text and figures */
+  --narrow-width:  43.75rem;                /* 700px: the Explore page's column */
+  --page-padding:  clamp(var(--space-20), 5vw, var(--space-160));
+  --section-space: var(--space-80);
+  --nav-height:    4.5rem;                  /* 72px   */
+
+
+  /* ── FORM FIELDS ───────────────────────────────────────────
+     Inputs, selects and textareas share these, so every field
+     lines up. A select reserves extra room on the right for its
+     arrow: the arrow, plus a gap so text never runs under it. */
+
+  --field-padding-block:  var(--space-12);
+  --field-padding-inline: var(--space-16);
+  --field-arrow-size:     0.75rem;          /* 12px */
+  --field-arrow-gap:      var(--space-12);
+  --field-padding-end-select: calc(
+    var(--field-padding-inline) + var(--field-arrow-size) + var(--field-arrow-gap)
+  );
+
+  /* Checkboxes and radios: the visible box, and the smallest
+     tappable area a choice row may have (48px, the common
+     touch-target minimum). */
+  --choice-box-size: 1.5rem;                /* 24px */
+  --choice-box-radius: 3px;                 /* Field / Checkbox box  */
+  --choice-check-width: 0.875rem;           /* 14px checkmark        */
+  --target-min:      3rem;                  /* 48px */
+
+
+  /* ── TYPEFACES ─────────────────────────────────────────── */
+
+  --font-heading: 'Geist Pixel', 'Geist Mono', ui-monospace, monospace;
+  --font-body:    'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:    'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+
+  /* ── TYPE SCALE ────────────────────────────────────────────
+     Headings step 1.5× from 28px; body steps 1.2× from 16px.
+     Each style has a size, a line height and a weight, plus a
+     font shorthand for applying the whole style at once:
+       h2 { font: var(--type-heading-xl); }
+     Two styles also need their letter-spacing set alongside. */
+
+  /* heading/display: hero titles and large stats */
+  --type-heading-display-size:    5.90625rem;   /* 94.5px */
+  --type-heading-display-leading: 1;
+  --type-heading-display-weight:  400;
+  --type-heading-display: var(--type-heading-display-weight)
+    var(--type-heading-display-size) / var(--type-heading-display-leading)
+    var(--font-heading);
+
+  /* heading/xl: page section titles (h2) */
+  --type-heading-xl-size:    3.9375rem;         /* 63px */
+  --type-heading-xl-leading: 1.05;
+  --type-heading-xl-weight:  400;
+  --type-heading-xl: var(--type-heading-xl-weight)
+    var(--type-heading-xl-size) / var(--type-heading-xl-leading)
+    var(--font-heading);
+
+  /* heading/lg: subsections and card titles (h3) */
+  --type-heading-lg-size:    2.625rem;          /* 42px */
+  --type-heading-lg-leading: 1.15;
+  --type-heading-lg-weight:  400;
+  --type-heading-lg: var(--type-heading-lg-weight)
+    var(--type-heading-lg-size) / var(--type-heading-lg-leading)
+    var(--font-heading);
+
+  /* heading/md: small headings (h4) */
+  --type-heading-md-size:    1.75rem;           /* 28px */
+  --type-heading-md-leading: 1.25;
+  --type-heading-md-weight:  400;
+  --type-heading-md: var(--type-heading-md-weight)
+    var(--type-heading-md-size) / var(--type-heading-md-leading)
+    var(--font-heading);
+
+  /* body/xl: largest body step */
+  --type-body-xl-size:    1.728rem;             /* 27.65px */
+  --type-body-xl-leading: 1.2;
+  --type-body-xl-weight:  900;
+  --type-body-xl: var(--type-body-xl-weight)
+    var(--type-body-xl-size) / var(--type-body-xl-leading)
+    var(--font-body);
+
+  /* body/lg: pull quotes and callouts */
+  --type-body-lg-size:    1.44rem;              /* 23.04px */
+  --type-body-lg-leading: 1.2;
+  --type-body-lg-weight:  900;
+  --type-body-lg: var(--type-body-lg-weight)
+    var(--type-body-lg-size) / var(--type-body-lg-leading)
+    var(--font-body);
+
+  /* body/md: lead paragraphs and intros */
+  --type-body-md-size:    1.2rem;               /* 19.2px */
+  --type-body-md-leading: 1.6;
+  --type-body-md-weight:  400;
+  --type-body-md: var(--type-body-md-weight)
+    var(--type-body-md-size) / var(--type-body-md-leading)
+    var(--font-body);
+
+  /* body/sm: paragraphs, lists, tables and captions */
+  --type-body-sm-size:    1rem;                 /* 16px */
+  --type-body-sm-leading: 1.6;
+  --type-body-sm-weight:  400;
+  --type-body-sm: var(--type-body-sm-weight)
+    var(--type-body-sm-size) / var(--type-body-sm-leading)
+    var(--font-body);
+
+  /* ui/nav: site navigation (+ letter-spacing) */
+  --type-ui-nav-size:     1.25rem;              /* 20px */
+  --type-ui-nav-leading:  1.2;
+  --type-ui-nav-weight:   700;
+  --type-ui-nav-tracking: 0.02em;
+  --type-ui-nav: var(--type-ui-nav-weight)
+    var(--type-ui-nav-size) / var(--type-ui-nav-leading)
+    var(--font-body);
+
+  /* ui/button: buttons, in sentence case */
+  --type-ui-button-size:    1rem;               /* 16px */
+  --type-ui-button-leading: 1.4;
+  --type-ui-button-weight:  600;
+  --type-ui-button: var(--type-ui-button-weight)
+    var(--type-ui-button-size) / var(--type-ui-button-leading)
+    var(--font-body);
+
+  /* ui/label: tags, eyebrows and table headers (+ letter-spacing) */
+  --type-ui-label-size:     1rem;               /* 16px */
+  --type-ui-label-leading:  1.4;
+  --type-ui-label-weight:   600;
+  --type-ui-label-tracking: 0.08em;
+  --type-ui-label: var(--type-ui-label-weight)
+    var(--type-ui-label-size) / var(--type-ui-label-leading)
+    var(--font-mono);
+
+
+  /* ── EFFECTS ───────────────────────────────────────────────
+     focus/ring: a 3px page-colored gap, then a purple ring out
+     to 6px. Apply as box-shadow on :focus-visible. */
+
+  --focus-ring:
+    0 0 0 3px var(--color-bg-page),
+    0 0 0 6px var(--color-accent-purple);
+
+
+  /* ── PATTERN ───────────────────────────────────────────────
+     Pattern/Dither 45%: a 4px checker at 45% black. In Figma
+     it's an image tile; this gradient draws the same tile. Use
+     it on an offset ::after behind the element. Offsets are
+     set per component: 6/10 images, 8/8 cards, 10/12 mock
+     frames. */
+
+  --pattern-dither:
+    repeating-conic-gradient(rgb(0 0 0 / 0.45) 0% 25%, transparent 0% 50%)
+    0 0 / 4px 4px;
+}

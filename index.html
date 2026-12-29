@@ -4,137 +4,150 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Phil Cote — Portfolio</title>
-  <link rel="stylesheet" href="brutalist-css.css">
+  <!-- Figma: Screens → Work Page (50:1389). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components/nav.css">
+  <link rel="stylesheet" href="css/components/content.css">
+  <link rel="stylesheet" href="css/components/card.css">
+  <script src="js/site-nav.js"></script>
 </head>
 <body>
 
-  <script src="site-nav.js"></script>
+  <a class="skip-link" href="#main">Skip to content</a>
   <site-nav root=""></site-nav>
 
-  <main>
+  <main class="listing" id="main">
+
+    <h1>Work</h1>
 
     <!-- ── GRADUATE WORK ────────────────────────────────── -->
-    <section class="stack-group">
-      <h3 class="stack-group-label">Graduate Work</h3>
-      <div class="case-stack">
+    <section class="stack-group" aria-labelledby="graduate-work">
+      <h2 class="entry-label" id="graduate-work">Graduate Work / MFA Interaction Design 2025-2027</h2>
+      <ul class="case-stack" role="list">
 
-        <article class="cs-card" data-status="live">
+        <li class="cs-card">
           <a class="cs-card-inner" href="green-thumb/green-thumb-case-study.html">
-            <h2>GreenThumb Community Gardens</h2>
-            <p class="cs-card-teaser">NYC runs the nation's largest community gardening program on volunteer labor — and all 550+ gardens onboard those volunteers differently. Fieldwork, a service blueprint, and one artifact that travels across them.</p>
-            <div class="cs-card-tags">
-              <span class="tag tag--filled">Service Design</span>
-              <span class="tag tag--filled">UX Research</span>
-              <span class="tag tag--filled">Fieldwork</span>
+            <h3>GreenThumb</h3>
+            <p>An introductory pamphlet that helps show the value of volunteer work while telling the story of NYC Community Gardens as a whole.</p>
+            <div class="tags">
+              <span class="tag">Service Design</span>
+              <span class="tag">UX Research</span>
+              <span class="tag">Fieldwork</span>
             </div>
           </a>
-        </article>
+        </li>
 
-        <article class="cs-card" data-status="live">
+        <li class="cs-card">
           <a class="cs-card-inner" href="civic-guide/civic-guide-case-study.html">
-            <h2>CivicGuide</h2>
-            <p class="cs-card-teaser">An AI-powered wizard that helps people fill out government forms without needing to understand them first.</p>
-            <div class="cs-card-tags">
-              <span class="tag tag--filled">Product Design</span>
-              <span class="tag tag--filled">AI / LLM</span>
-              <span class="tag tag--filled">Front-End Build</span>
+            <h3>CivicGuide</h3>
+            <p>An AI-powered wizard that helps people fill out government forms without needing to understand them first.</p>
+            <div class="tags">
+              <span class="tag">Product Design</span>
+              <span class="tag">AI / LLM</span>
+              <span class="tag">Front-End Build</span>
             </div>
           </a>
-        </article>
+        </li>
 
-        <article class="cs-card" data-status="live">
-          <a class="cs-card-inner" href="chunk-manifesto/chunk-manifesto.html">
-            <h2>Chunk: A Dada Manifesto</h2>
-            <p class="cs-card-teaser">A Dada-influenced manifesto about art, technology, and public space — iterated across four formats until only two statements survived.</p>
-            <div class="cs-card-tags">
-              <span class="tag tag--filled">Typography</span>
-              <span class="tag tag--filled">Print</span>
-              <span class="tag tag--filled">Conceptual</span>
-            </div>
-          </a>
-        </article>
-
-        <article class="cs-card" data-status="live">
-          <a class="cs-card-inner" href="timer/timer-case-study.html">
-            <h2>Timer</h2>
-            <p class="cs-card-teaser">A 60-minute countdown for group work — controlled by magnetic fiducial marker tags held in front of a camera. No touchscreen. No app.</p>
-            <div class="cs-card-tags">
-              <span class="tag tag--filled">Physical Computing</span>
-              <span class="tag tag--filled">Computer Vision</span>
-              <span class="tag tag--filled">Interaction Design</span>
-            </div>
-          </a>
-        </article>
-
-        <article class="cs-card" data-status="live">
+        <li class="cs-card">
           <a class="cs-card-inner" href="biome-box/biome-box-case-study.html">
-            <h2>Biome Box</h2>
-            <p class="cs-card-teaser">A tactile device to get parents and kids playing together without a screen in sight — built from foam core, piezos, a joystick, and a lot of iteration.</p>
-            <div class="cs-card-tags">
-              <span class="tag tag--filled">Physical Computing</span>
-              <span class="tag tag--filled">Interaction Design</span>
-              <span class="tag tag--filled">Prototyping</span>
+            <h3>Biome Box</h3>
+            <p>A tactile device to get parents and kids playing together.</p>
+            <div class="tags">
+              <span class="tag">Physical Computing</span>
+              <span class="tag">Interaction Design</span>
+              <span class="tag">Prototyping</span>
             </div>
           </a>
-        </article>
+        </li>
 
-        <article class="cs-card" data-status="live">
+        <li class="cs-card">
           <a class="cs-card-inner" href="pontifex/pontifex-case-study.html">
-            <h2>Pontifex</h2>
-            <p class="cs-card-teaser">A playable build of Bruce Schneier's Solitaire cipher from Cryptonomicon — encrypt and decrypt messages by hand, one card at a time.</p>
-            <div class="cs-card-tags">
-              <span class="tag tag--filled">Interaction Design</span>
-              <span class="tag tag--filled">Vibe Coded</span>
-              <span class="tag tag--filled">p5.js</span>
+            <h3>Pontifex</h3>
+            <p>A playable build of Bruce Schneier's Solitaire cipher from Cryptonomicon.</p>
+            <div class="tags">
+              <span class="tag">Interaction Design</span>
+              <span class="tag">Vibe Coded</span>
+              <span class="tag">p5.js</span>
             </div>
           </a>
-        </article>
+        </li>
 
-      </div>
+        <li class="cs-card">
+          <a class="cs-card-inner" href="chunk-manifesto/chunk-manifesto.html">
+            <h3>Chunk: A Dada Manifesto</h3>
+            <p>A Dada-influenced manifesto about art, technology, and public space.</p>
+            <div class="tags">
+              <span class="tag">Typography</span>
+              <span class="tag">Print</span>
+              <span class="tag">Conceptual</span>
+            </div>
+          </a>
+        </li>
+
+        <li class="cs-card">
+          <a class="cs-card-inner" href="timer/timer-case-study.html">
+            <h3>Timer</h3>
+            <p>A 60-minute countdown for group work controlled by magnetic fiducial marker tags held in front of a camera.</p>
+            <div class="tags">
+              <span class="tag">Physical Computing</span>
+              <span class="tag">Computer Vision</span>
+              <span class="tag">Interaction Design</span>
+            </div>
+          </a>
+        </li>
+
+      </ul>
     </section>
 
     <!-- ── UX DESIGN ────────────────────────────────────── -->
-    <section class="stack-group">
-      <h3 class="stack-group-label">UX Design</h3>
-      <div class="case-stack">
+    <section class="stack-group" aria-labelledby="ux-design">
+      <h2 class="entry-label" id="ux-design">UX Design / Cover Whale, 2021-2024</h2>
+      <ul class="case-stack" role="list">
 
-        <article class="cs-card" data-status="live">
+        <li class="cs-card">
           <a class="cs-card-inner" href="platform-architecture/platform-architecture.html">
-            <h2>Platform Architecture &amp; Navigation</h2>
-            <p class="cs-card-teaser">Rebuilding a single mixed-table platform into a lifecycle-based navigation system that mirrors how agents actually work.</p>
-            <div class="cs-card-tags">
-              <span class="tag tag--filled">Information Architecture</span>
-              <span class="tag tag--filled">UX Research</span>
-              <span class="tag tag--filled">Navigation Design</span>
+            <h3>Platform Architecture &amp; Navigation</h3>
+            <p>Rebuilding a single mixed-table platform into a lifecycle-based navigation system that mirrors how agents actually work.</p>
+            <div class="tags">
+              <span class="tag">Information Architecture</span>
+              <span class="tag">UX Research</span>
+              <span class="tag">Navigation Design</span>
             </div>
           </a>
-        </article>
+        </li>
 
-        <article class="cs-card" data-status="soon">
+        <li class="cs-card">
           <a class="cs-card-inner" href="quote-application/quote-application.html">
-            <h2>The Quote Application</h2>
-            <p class="cs-card-teaser">Redesigning a high-stakes form flow where mismatched terminology was costing agents real business.</p>
-            <div class="cs-card-tags">
-              <span class="tag tag--filled">Usability Testing</span>
-              <span class="tag tag--filled">Form Design</span>
-              <span class="tag tag--filled">Content Strategy</span>
+            <h3>The Quote Application</h3>
+            <p>Redesigning a high-stakes form flow where mismatched terminology was costing agents real business.</p>
+            <div class="tags">
+              <span class="tag">Usability Testing</span>
+              <span class="tag">Form Design</span>
+              <span class="tag">Content Strategy</span>
             </div>
           </a>
-        </article>
+        </li>
 
-        <article class="cs-card" data-status="soon">
+        <li class="cs-card">
           <a class="cs-card-inner" href="messages-events-tickets/messages-events-tickets.html">
-            <h2>Messages, Events &amp; Tickets</h2>
-            <p class="cs-card-teaser">Designing a unified communication system for a platform where lost notes cost agents their clients.</p>
-            <div class="cs-card-tags">
-              <span class="tag tag--filled">Systems Design</span>
-              <span class="tag tag--filled">Information Architecture</span>
-              <span class="tag tag--filled">UX Direction</span>
+            <h3>Messages, Events &amp; Tickets</h3>
+            <p>Designing a unified communication system for a platform where lost notes cost agents their clients.</p>
+            <div class="tags">
+              <span class="tag">Systems Design</span>
+              <span class="tag">Information Architecture</span>
+              <span class="tag">UX Direction</span>
             </div>
           </a>
-        </article>
+        </li>
 
-      </div>
+      </ul>
     </section>
 
   </main>

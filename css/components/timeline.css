@@ -1,0 +1,416 @@
+/* ============================================================
+   CAREER TIMELINE
+   Figma: About Page → Career Timeline (366:1846). Three lanes
+   (Art & Design, Work, Education & Life) over a year axis from
+   2005 to 2027, a legend, and a detail panel for the selected
+   span. Script: js/timeline.js.
+
+   Geometry is Figma's, in px: lane labels take the first 152px,
+   the years run across the rest (less 8px at the right end), 48px
+   a year at 1216 wide. Anything placed on the axis sets --at (or
+   --from / --to) in years, e.g. style="--from: 2021.79; --to: 2024.79",
+   and the position is worked out here, so the chart scales with
+   its width.
+
+   Not in Figma: what the filters do (the other lanes fade), any
+   hover on a span, and everything under SMALL SCREENS.
+   ============================================================ */
+
+.timeline {
+  --tl-x0: 152px;                            /* where 2005 sits */
+  --tl-span: calc(100% - var(--tl-x0) - 8px); /* 2005 → 2027 */
+  --tl-years: 22;
+  position: relative;
+}
+
+/* Any element on the axis: left edge at --at, or from --from to --to. */
+.tl-at {
+  position: absolute;
+  left: calc(var(--tl-x0) + (var(--at) - 2005) / var(--tl-years) * var(--tl-span));
+}
+
+
+/* ── LANES ──────────────────────────────────────────────── */
+
+.tl-lane {
+  position: relative;
+  transition: opacity 200ms ease-out;
+}
+
+.tl-lane--art  { height: 327px; border-bottom: 1px solid var(--color-border-default); }
+.tl-lane--axis { height: 106px; border-bottom: 1px solid var(--color-border-default); }
+.tl-lane--work { height: 244px; border-bottom: 1px solid var(--color-border-default); }
+.tl-lane--edu  { height: 170px; }
+
+.tl-lane-label {
+  position: absolute;
+  left: 0;
+  top: 20px;
+  margin: 0;
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+  color: var(--color-text-muted);
+}
+
+.tl-lane--art .tl-lane-label { top: 0; }
+
+
+/* ── SHOWS ──────────────────────────────────────────────── */
+/* One column per year, centered on the middle of the year, dots
+   stacked up from a baseline 190px down the Art lane, 3px apart.
+   A note sits at the top (or 24px lower, .tl-year--low) with a
+   leader line down to 4px above the dots. */
+
+.tl-year {
+  --at: calc(var(--year) + 0.5);
+  position: absolute;
+  top: 0;
+  height: 190px;
+  width: 10px;
+  left: calc(var(--tl-x0) + (var(--at) - 2005) / var(--tl-years) * var(--tl-span) - 5px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.tl-note {
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.tl-year--low .tl-note {
+  margin-top: 24px;
+}
+
+.tl-leader {
+  flex: 1;
+  width: 1px;
+  margin: 0 0 4px 5px;
+  background: var(--color-border-dark);
+}
+
+.tl-dots {
+  display: flex;
+  flex-direction: column-reverse;            /* first dot at the bottom */
+  gap: 3px;
+}
+
+.tl-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+
+.tl-dot--solo        { background: var(--color-text-primary); }
+.tl-dot--group       { border: 1.5px solid var(--color-text-primary); }
+.tl-dot--bobo        { background: var(--color-accent-green); }
+.tl-dot--publication { background: var(--color-text-primary); border-radius: 50%; }
+
+
+/* ── SPANS ──────────────────────────────────────────────── */
+/* A 12px bar from --from to --to, its name and dates under it.
+   Rows: Art from 206px, 48 apart; Work and Education from 20px,
+   70 apart. Each span is a button that opens its detail. */
+
+.tl-span {
+  position: absolute;
+  top: calc(var(--row-start) + var(--row, 0) * var(--row-pitch));
+  left: calc(var(--tl-x0) + (var(--from) - 2005) / var(--tl-years) * var(--tl-span));
+  width: calc((var(--to) - var(--from)) / var(--tl-years) * var(--tl-span));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-text-primary);
+  text-align: start;
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+}
+
+.tl-span:hover,
+.tl-span:active {
+  background: none;
+}
+
+.tl-lane--art                    { --row-start: 206px; --row-pitch: 48px; }
+.tl-lane--work, .tl-lane--edu    { --row-start: 20px;  --row-pitch: 70px; }
+
+.tl-bar {
+  align-self: stretch;
+  height: 12px;
+}
+
+.tl-span--art  .tl-bar { background: var(--color-accent-green); }
+.tl-span--work .tl-bar { background: var(--color-text-primary); }
+.tl-span--edu  .tl-bar { border: var(--border-width-thin) solid var(--color-text-primary); }
+.tl-span--life .tl-bar { background: var(--color-bg-placeholder); }
+
+.tl-span-label {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+
+.tl-span-dates {
+  color: var(--color-text-muted);
+}
+
+/* Selected: a 3px rule round the bar, the label reversed out. */
+.tl-span[aria-pressed="true"] .tl-bar {
+  outline: var(--border-width-default) solid var(--color-border-dark);
+}
+
+.tl-span[aria-pressed="true"] .tl-span-label {
+  padding: var(--space-4) 6px;
+  background: var(--color-bg-inverse);
+}
+
+.tl-span[aria-pressed="true"] :is(.tl-span-name, .tl-span-dates) {
+  color: var(--color-text-inverse);
+}
+
+
+/* ── AXIS ───────────────────────────────────────────────── */
+/* In the band between Art and Work: the axis 30px down, a 6px
+   tick and the year under it for 2005–2026, then a row of
+   markers 70px down: places, COVID-19, Today. */
+
+.tl-axis {
+  position: absolute;
+  top: 30px;
+  left: var(--tl-x0);
+  width: var(--tl-span);
+  height: 1px;
+  background: var(--color-border-dark);
+}
+
+.tl-years {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-years li {
+  position: absolute;
+  top: 42px;
+  transform: translateX(-50%);
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+  color: var(--color-text-muted);
+}
+
+.tl-years li::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 1px;
+  height: 6px;
+  background: var(--color-border-dark);
+}
+
+.tl-marker {
+  top: 70px;
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+/* A place: an 8px square, the name 4px to its right. */
+.tl-marker--place {
+  padding-left: 12px;
+}
+
+.tl-marker--place::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  background: var(--color-text-primary);
+}
+
+/* COVID-19: a dashed line the full height of the chart; its
+   label sits 8px to the right of it in the marker row. */
+.tl-covid-line {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: repeating-linear-gradient(var(--color-border-dark) 0 6px, transparent 6px 12px);
+  pointer-events: none;
+}
+
+.tl-marker--covid {
+  margin-left: 8px;
+}
+
+/* Today: a 2px tick across the axis, its label ending at it. */
+.tl-today-line {
+  top: 20px;
+  width: 2px;
+  height: 24px;
+  background: var(--color-text-primary);
+}
+
+.tl-marker--today {
+  transform: translateX(-100%);
+}
+
+
+/* ── INTRO ──────────────────────────────────────────────── */
+/* The claim (body/xl) and the line under it (body/md, muted). */
+
+.tl-claim {
+  max-width: none;
+  font: var(--type-body-xl);
+}
+
+.tl-support {
+  max-width: none;
+  font: var(--type-body-md);
+  color: var(--color-text-muted);
+}
+
+
+/* ── FILTERS ────────────────────────────────────────────── */
+/* Tags that act as buttons; the chosen one is the filled tag. */
+
+.tl-filters button {
+  display: inline-block;
+  padding: var(--space-4) var(--space-8);
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+  color: var(--color-text-primary);
+  background: transparent;
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-default);
+}
+
+.tl-filters button:hover,
+.tl-filters button:active {
+  background: transparent;
+}
+
+.tl-filters button[aria-pressed="true"] {
+  background: var(--color-accent-green);
+}
+
+/* A filter fades the lanes it doesn't name. */
+.timeline[data-filter="art"]  .tl-lane:is(.tl-lane--work, .tl-lane--edu),
+.timeline[data-filter="work"] .tl-lane:is(.tl-lane--art, .tl-lane--edu),
+.timeline[data-filter="edu"]  .tl-lane:is(.tl-lane--art, .tl-lane--work) {
+  opacity: 0.2;
+}
+
+
+/* ── LEGEND ─────────────────────────────────────────────── */
+
+.tl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+  color: var(--color-text-muted);
+}
+
+.tl-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.tl-swatch {
+  width: 24px;
+  height: 12px;
+}
+
+.tl-swatch--work { background: var(--color-text-primary); }
+.tl-swatch--edu  { border: var(--border-width-thin) solid var(--color-text-primary); }
+.tl-swatch--life { background: var(--color-bg-placeholder); }
+
+
+/* ── DETAIL PANEL ───────────────────────────────────────── */
+/* The selected span: a summary column (dates · place, name,
+   role, tags) and its projects as entries, 48px apart. */
+
+.tl-detail {
+  display: flex;
+  gap: var(--space-48);
+  padding: var(--space-32);
+  background: var(--color-bg-page);
+  border: var(--border-width-default) solid var(--color-border-dark);
+  border-radius: var(--radius-default);
+}
+
+.tl-detail-summary {
+  flex: 0 0 22.5rem;                         /* 360px */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.tl-detail-summary > * {
+  margin: 0;
+}
+
+.tl-detail-summary h3 {
+  font: var(--type-body-xl);
+}
+
+.tl-detail-summary p:not(.section-label) {
+  font: var(--type-body-md);
+  color: var(--color-text-muted);
+}
+
+.tl-detail-projects {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-lane {
+    transition: none;
+  }
+}
+
+
+/* ── SMALL SCREENS (PROVISIONAL) ────────────────────────── */
+/* The chart keeps its desktop width and scrolls sideways; the
+   detail panel stacks. */
+
+.timeline-scroll {
+  overflow-x: auto;
+}
+
+@media (max-width: 1100px) {
+  .timeline {
+    min-width: 68rem;                        /* 1088px */
+  }
+}
+
+@media (max-width: 768px) {
+  .tl-detail {
+    flex-direction: column;
+    gap: var(--space-32);
+    padding: var(--space-24);
+  }
+
+  .tl-detail-summary {
+    flex-basis: auto;
+  }
+}

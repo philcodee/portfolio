@@ -1,0 +1,590 @@
+/* ============================================================
+   BASE
+   Reset, plain HTML elements, focus and accessibility helpers.
+   Element selectors only, plus a few helper classes at the end:
+   no layout (layout.css) and no components (components/).
+   Every value comes from tokens.css.
+
+   Specs: Typography and Site Components on the Figma
+   Components page (Blockquote, Figcaption, Button cells).
+   ============================================================ */
+
+
+/* ── RESET ──────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img, picture, video, canvas, svg, iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img, video {
+  height: auto;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Geist ships real weights; never let the browser fake bold
+   or italic. */
+html {
+  font-synthesis: none;
+}
+
+
+/* ── DOCUMENT ───────────────────────────────────────────── */
+
+/* font-size stays at the browser default (normally 16px) so a
+   reader's own font-size setting still scales the whole site. */
+html {
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+
+body {
+  font: var(--type-body-sm);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ── HEADINGS ───────────────────────────────────────────── */
+
+/* Figma defines four heading styles, so only h1–h4 are styled.
+   h5 and h6 have no design; don't use them. */
+h1, h2, h3, h4 {
+  color: var(--color-text-primary);
+  text-wrap: balance;
+  margin-block-end: var(--space-16);
+}
+
+h1 { font: var(--type-heading-display); }
+h2 { font: var(--type-heading-xl); }
+h3 { font: var(--type-heading-lg); }
+h4 { font: var(--type-heading-md); }
+
+
+/* ── TEXT ───────────────────────────────────────────────── */
+
+p {
+  max-width: 70ch;
+  text-wrap: pretty;
+  margin-block-end: var(--space-20);
+}
+
+p:last-child {
+  margin-block-end: 0;
+}
+
+strong, b {
+  font-weight: 700;
+}
+
+/* Decided Dec 2026: em has no visual treatment. Geist has no
+   real italic and the design defines no emphasis style, so em
+   reads as plain text (screen readers still hear it). Use
+   strong when emphasis has to show on screen.
+   Temporary: em/i tags are being removed from every page as
+   it migrates. Delete this rule once none are left. */
+em, i {
+  font-style: normal;
+}
+
+/* Inline code: mono at full body size (shrinking it made it hard
+   to read), on a white chip so it separates from the gray page.
+   Not in Figma yet. */
+code {
+  font-family: var(--font-mono);
+  font-size: var(--type-body-sm-size);    /* 16px, whatever the text around it */
+  font-weight: 500;                       /* Geist Mono Medium */
+  background: var(--color-bg-surface);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-default);
+  box-decoration-break: clone;            /* keep the chip whole when it wraps */
+  -webkit-box-decoration-break: clone;
+}
+
+hr {
+  border: none;
+  border-top: var(--border-width-section) solid var(--color-border-default);
+  margin-block: var(--space-40);
+}
+
+
+/* ── LINKS ──────────────────────────────────────────────── */
+
+/* Underlined in body copy, so links don't rely on color alone.
+   Hover thickens the underline instead of filling the link. */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-width-thin);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: var(--border-width-default);
+}
+
+
+/* ── LISTS ──────────────────────────────────────────────── */
+
+ul, ol {
+  padding-inline-start: var(--space-32);
+  margin-block-end: var(--space-20);
+}
+
+ul { list-style: square; }
+
+li + li {
+  margin-block-start: var(--space-8);
+}
+
+li::marker {
+  font-weight: 700;
+}
+
+/* Lists used as navigation or layout opt out of bullets and of
+   the reading-list spacing; the component sets its own gaps. */
+ul[role="list"], ol[role="list"], nav ul, nav ol {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+:is(ul[role="list"], ol[role="list"], nav ul, nav ol) > li + li {
+  margin-block-start: 0;
+}
+
+
+/* ── BLOCKQUOTE ─────────────────────────────────────────── */
+/* Figma: Blockquote, Theme=Default. The On-dark theme is in
+   components/content.css. */
+
+blockquote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-block: var(--space-32);
+  padding: var(--space-16) var(--space-20);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-default);
+}
+
+blockquote p {
+  font: var(--type-heading-md);
+  max-width: none;
+  margin: 0;
+}
+
+blockquote cite,
+blockquote footer {
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+  font-style: normal;
+}
+
+
+/* ── FIGURES ────────────────────────────────────────────── */
+/* Figma: Figcaption cell. The bordered, dither-shadowed image
+   is the .img-frame component, not a base style. */
+
+figure {
+  margin-block: var(--space-32);
+}
+
+/* Figma: Figcaption. body/sm, muted, a 2px dark-gray rule on
+   the left. */
+figcaption {
+  margin-block-start: var(--space-12);
+  padding-inline-start: var(--space-8);
+  border-inline-start: var(--border-width-thin) solid var(--color-border-dark);
+  color: var(--color-text-muted);
+}
+
+
+/* ── TABLES ─────────────────────────────────────────────── */
+
+/* Figma: Table and Table / Cell. The table draws the rounded
+   outer border; cells draw only the inside dividers (right and
+   bottom), dropped on the last column and the last row.
+   border-collapse: collapse ignores border-radius, so this uses
+   separate borders with no spacing, and rounds the corner cells
+   so their fills don't poke past the curve. */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-block: var(--space-24);
+  background: var(--color-bg-surface);
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-default);
+}
+
+th, td {
+  padding: var(--space-8) var(--space-12);
+  border-right: var(--border-width-thin) solid var(--color-border-default);
+  border-bottom: var(--border-width-thin) solid var(--color-border-default);
+  text-align: start;
+  vertical-align: top;
+}
+
+th:last-child, td:last-child { border-right: none; }
+
+/* "Last row" and "corner cell" mean the table's, not each
+   thead/tbody's, so scope to the table's first and last
+   sections. A caption, when there is one, is the table's first
+   child, so the first section is whatever follows it. */
+table > :last-child > tr:last-child > * { border-bottom: none; }
+
+:is(table > :first-child:not(caption), table > caption + *) > tr:first-child > :first-child { border-top-left-radius: calc(var(--radius-default) - var(--border-width-thin)); }
+:is(table > :first-child:not(caption), table > caption + *) > tr:first-child > :last-child  { border-top-right-radius: calc(var(--radius-default) - var(--border-width-thin)); }
+table > :last-child > tr:last-child > :first-child   { border-bottom-left-radius: calc(var(--radius-default) - var(--border-width-thin)); }
+table > :last-child > tr:last-child > :last-child    { border-bottom-right-radius: calc(var(--radius-default) - var(--border-width-thin)); }
+
+/* A data table names itself with <caption> so screen readers
+   announce it with the table. Not in Figma: it borrows the
+   Figcaption style, sitting above the table instead of below.
+   The table's border and radius don't wrap the caption. */
+caption {
+  caption-side: top;
+  text-align: start;
+  margin-block-end: var(--space-12);
+  padding-inline-start: var(--space-8);
+  border-inline-start: var(--border-width-thin) solid var(--color-border-dark);
+  color: var(--color-text-muted);
+}
+
+th {
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+tbody tr:nth-child(even) td {
+  background: var(--color-bg-stripe);
+}
+
+/* Figma: Table / Cell, State=Hover. The whole row tints. */
+tbody tr:hover td {
+  background: var(--color-accent-green);
+}
+
+
+/* ── FORMS ──────────────────────────────────────────────── */
+
+label {
+  display: block;
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+  margin-block-end: var(--space-8);
+}
+
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="submit"], [type="button"], [type="reset"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: var(--field-padding-block) var(--field-padding-inline);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  border: var(--border-width-field) solid var(--color-border-default);
+  border-radius: var(--radius-default);
+}
+
+/* Browsers default placeholder text to a light gray that only
+   just passes contrast; set it from the token instead. opacity
+   resets Firefox, which also fades placeholders. */
+::placeholder {
+  color: var(--color-text-placeholder);
+  opacity: 1;
+}
+
+/* Select: replace the browser's arrow, which sits against the
+   right border, with a chevron set in from the edge by the
+   field's own padding. The right padding reserves room so a
+   long option never runs under it. The chevron is an inline
+   SVG, so its color is fixed to text/primary (black). */
+select {
+  appearance: none;
+  padding-inline-end: var(--field-padding-end-select);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: var(--field-arrow-size) auto;
+  background-position: right var(--field-padding-inline) center;
+  cursor: pointer;
+}
+
+/* Multi-line selects show a list, not a dropdown: no arrow. */
+select[multiple], select[size]:not([size="1"]) {
+  padding-inline-end: var(--field-padding-inline);
+  background-image: none;
+}
+
+/* Windows high-contrast mode drops background images, which
+   would hide the arrow, so hand the arrow back to the system. */
+@media (forced-colors: active) {
+  select {
+    appearance: auto;
+    padding-inline-end: var(--field-padding-inline);
+  }
+}
+
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+/* Figma: Contact form — mobile. No box around the group: the
+   legend becomes the form's title (heading/md) above the
+   fields instead of sitting in the border line. The 4px side
+   padding keeps the fields' focus ring inside the group. */
+fieldset {
+  border: none;
+  padding: 0 var(--space-4);
+  min-width: 0;
+}
+
+legend {
+  float: left;               /* takes the legend out of the border line */
+  width: 100%;
+  padding: 0;
+  font: var(--type-heading-md);
+  margin-block-end: var(--space-20);
+}
+
+legend + * {
+  clear: left;
+}
+
+input[type="checkbox"], input[type="radio"] {
+  accent-color: var(--color-bg-inverse);
+  width: var(--choice-box-size);
+  height: var(--choice-box-size);
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* Custom checkbox. Figma: Field / Checkbox. The browser's own
+   box is swapped for the design's: white with a 2px border,
+   black with a white rounded checkmark when checked. It stays
+   a real checkbox, so keyboard, screen readers and form
+   submission work as normal, and focus uses the shared ring.
+   Radios keep the native control until the design has one. */
+input[type="checkbox"] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  background-color: var(--color-bg-surface);
+  border: var(--border-width-field) solid var(--color-border-default);
+  border-radius: var(--choice-box-radius);
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--color-bg-inverse);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 11'%3E%3Cpath d='M1.5 5.5l3.75 3.75L12.5 1.5' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: var(--choice-check-width) auto;
+}
+
+/* Windows high-contrast mode drops background colors and
+   images, which would hide the check, so use the system box. */
+@media (forced-colors: active) {
+  input[type="checkbox"] {
+    appearance: auto;
+  }
+}
+
+/* A choice row: the label wraps its own checkbox or radio, so a
+   tap anywhere on the row toggles it.
+     <label class="choice"><input type="checkbox"> Text</label>
+   The row is at least 48px tall (--target-min) for touch. The
+   label reads as a sentence (body text, not the field-label
+   style) and wraps beside the box; the box centers on the first
+   line of text. */
+.choice {
+  --choice-line: calc(var(--type-body-sm-leading) * var(--type-body-sm-size));
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  min-height: var(--target-min);
+  padding-block: max(0px, calc((var(--target-min) - var(--choice-line)) / 2));
+  font: var(--type-body-sm);
+  letter-spacing: normal;
+  margin: 0;
+  cursor: pointer;
+}
+
+.choice > input {
+  margin-block-start: calc((var(--choice-line) - var(--choice-box-size)) / 2);
+}
+
+
+/* ── BUTTONS ────────────────────────────────────────────── */
+/* Figma: Button cell. Primary is the default; add .secondary
+   for the white version. A link that acts as a button (Get in
+   touch, Download resume) takes class="button". Pressed changes color only: no
+   transform, so a button that's positioned with a transform
+   doesn't jump when it's pressed. */
+
+button,
+a.button,
+input[type="submit"],
+input[type="button"],
+input[type="reset"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  font: var(--type-ui-button);
+  padding: 0.6rem var(--space-20);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-default);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:hover,
+a.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+input[type="reset"]:hover {
+  background: var(--gray-base);
+}
+
+button:active,
+a.button:active,
+input[type="submit"]:active,
+input[type="button"]:active,
+input[type="reset"]:active {
+  background: var(--gray-50);
+}
+
+button.secondary,
+a.button.secondary {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+}
+
+:is(button, a.button).secondary:hover  { background: var(--gray-10); }
+:is(button, a.button).secondary:active { background: var(--gray-20); }
+
+button:disabled,
+input[type="submit"]:disabled,
+input[type="button"]:disabled,
+input[type="reset"]:disabled {
+  background: var(--gray-20);
+  color: var(--gray-base);
+  border-color: var(--gray-20);
+  cursor: not-allowed;
+}
+
+button.secondary:disabled {
+  background: var(--gray-10);
+}
+
+
+/* ── FOCUS ──────────────────────────────────────────────── */
+/* Figma: focus/ring, a 3px page-colored gap then a 3px purple
+   ring. An offset outline draws the same thing, works on
+   inline links that wrap across lines, and stays visible in
+   Windows high-contrast mode, which removes box-shadows.
+   :focus-visible shows it for keyboard users, not mouse
+   clicks. */
+
+:focus-visible {
+  outline: var(--border-width-default) solid var(--color-accent-purple);
+  outline-offset: var(--border-width-default);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+
+/* ── SELECTION ──────────────────────────────────────────── */
+
+::selection {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+
+/* ── ACCESSIBILITY HELPERS ──────────────────────────────── */
+
+/* Hidden on screen, still read by screen readers. */
+.visually-hidden:not(:focus, :active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* First focusable element on each page: <a class="skip-link"
+   href="#main">Skip to content</a>. It appears only when a
+   keyboard user tabs to it. */
+.skip-link {
+  position: fixed;
+  top: var(--space-8);
+  left: var(--space-8);
+  z-index: 1000;
+  padding: var(--space-8) var(--space-16);
+  font: var(--type-ui-button);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* Turn off animation and smooth scrolling for readers who ask
+   their system for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ── SMALL SCREENS (PROVISIONAL) ────────────────────────── */
+/* Figma has desktop sizes only. Until mobile sizes are
+   designed, headings drop one step down the same 1.5× scale,
+   so they stay on the scale instead of inventing new values. */
+
+@media (max-width: 768px) {
+  h1 { font-size: var(--type-heading-xl-size); }
+  h2 { font-size: var(--type-heading-lg-size); }
+  h3 { font-size: var(--type-heading-md-size); }
+}

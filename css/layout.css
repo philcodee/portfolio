@@ -1,0 +1,517 @@
+/* ============================================================
+   LAYOUT
+   The page shell and the section layouts every case study is
+   built from. Source: the Figma Screens page "Project Page — with
+   Interactive Table of Contents" (GreenThumb). Where it differs
+   from Components → 05 Section Layouts, the project page wins. This
+   file owns width, columns and spacing only. What goes inside a
+   layout — Entry, Quote Entry, Feature Card, Outcome Item, the
+   section head's label — is a component, in components/.
+
+   Desktop values are from Figma. Figma has no mobile layouts
+   yet, so everything under SMALL SCREENS is provisional.
+   ============================================================ */
+
+
+/* ── PAGE SHELL ─────────────────────────────────────────── */
+
+/* Sections run edge to edge; each one sets its own width. */
+body {
+  margin: 0;
+}
+
+/* The fixed site bar covers the top of the page: push content
+   below it, and stop anchor links from landing under it. */
+body:has(site-nav) {
+  padding-top: var(--nav-height);
+}
+
+html:has(site-nav) {
+  scroll-padding-top: var(--nav-height);
+}
+
+/* Scroll lock: the lightbox and modal scripts add this class
+   while they're open, so the page behind stays put. */
+body.nav-open {
+  overflow: hidden;
+}
+
+
+/* ── CONTAINER ──────────────────────────────────────────── */
+/* The 836px reading column, centered, never closer to the screen
+   edge than the page padding. */
+
+.container {
+  width: min(100% - 2 * var(--page-padding), var(--content-width));
+  margin-inline: auto;
+}
+
+
+
+/* ── SECTION: TEXT, QUOTE, FIGURE ───────────────────────── */
+/* An h2, then a content stack, in the reading column.
+     <section class="section" id="backstory">
+       <header class="section-head"><h2>Backstory</h2></header>
+       <div class="section-content">…entries, quote entries…</div>
+     </section>
+   For a figure section, put a <figure> between the head and the
+   content. On the project page there is no chapter label above
+   the h2; Figma keeps a 40px spacer where it was, so the top
+   padding is 80 + 40. */
+
+.section {
+  width: min(100% - 2 * var(--page-padding), var(--content-width));
+  margin-inline: auto;
+  padding-block: calc(var(--section-space) + var(--space-40)) var(--section-space);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-56);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.section-head > :is(h1, h2, h3) {
+  margin: 0;
+}
+
+/* Entries and quote entries 64px apart. */
+.section-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-64);
+}
+
+.section-content > * {
+  margin: 0;
+}
+
+/* Body copy runs the full 836 column on the project page, so
+   the base 70ch cap is lifted inside sections. */
+.section :is(p, blockquote p) {
+  max-width: none;
+}
+
+/* Case-study body copy is body/md (19.2px). The site default
+   stays body/sm; this applies inside the case-study layouts only.
+   :where() gives it no specificity, so anything with a style of
+   its own (quotes, labels, tags, captions, the lead) keeps it. */
+:where(.section, .split-text, .band) :where(p, li) {
+  font: var(--type-body-md);
+}
+
+/* Two entries side by side (Teamwork: What I Owned · The Team). */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-80);
+  align-items: start;
+}
+
+/* Figure section: image, then the caption 32px below. (Figma
+   draws 30, off the spacing scale.) An image is never wider than
+   the heading above it: the figure stays inside the reading
+   column, the same width as the section's h2. */
+.section > figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0;
+}
+
+.section > figure > figcaption {
+  margin: 0;
+}
+
+
+/* ── SPLIT PANEL ────────────────────────────────────────── */
+/* Full width, two equal columns: text and image. Image on the
+   right by default. Figma: Panel — Macro Findings, Panel —
+   Prototype.
+     <section class="split" id="…">
+       <div class="split-text">
+         <header class="section-head">…label… <h2 or h3></header>
+         <div class="section-content">…paragraphs, blockquote…</div>
+       </div>
+       <div class="split-media"><figure>…</figure></div>
+     </section>
+   .split--image-left swaps the columns; .split--surface puts it
+   on white instead of the page gray. */
+
+/* Background edge to edge; the page padding on both sides and an
+   80px gap between the columns. */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--space-80);
+  padding-inline: var(--page-padding);
+  background: var(--color-bg-page);
+}
+
+.split--surface {
+  background: var(--color-bg-surface);
+}
+
+.split-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-56);
+  padding-block: var(--space-96);
+}
+
+/* Text measure: 560px. The text and the picture both sit against
+   the gap between the columns, so the pair reads as one group in
+   the middle of the screen; the open space goes to the outside. */
+.split-text > * {
+  width: 100%;
+  max-width: 35rem;
+}
+
+.split-text { align-items: flex-end; }
+.split-media { align-items: flex-start; }
+
+.split--image-left .split-text { align-items: flex-start; }
+.split--image-left .split-media { align-items: flex-end; }
+
+/* A chapter label sits 32px above the heading here. */
+.split-text .section-head {
+  gap: var(--space-32);
+}
+
+/* Paragraphs 20px apart; a blockquote gets 32. Body copy is
+   body/md, as in every case-study layout (see SECTION). */
+.split-text .section-content {
+  gap: var(--space-20);
+}
+
+.split-text .section-content > * {
+  margin: 0;
+}
+
+.split-text .section-content > blockquote {
+  margin-top: var(--space-12);
+}
+
+/* Image column: 48px above and below the figure. */
+.split-media {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--space-48);
+}
+
+/* The picture fits on one screen: its height is capped at the
+   screen below the nav, minus the column's 48px padding and 40px
+   for a credit line, and the width follows. Figure and frame shrink to
+   the picture so the frame's dither shadow stays attached. */
+.split-media > figure {
+  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.split-media .img-frame {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.split-media .img-frame img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100svh - var(--nav-height) - 2 * var(--space-48) - var(--space-40));
+}
+
+.split--image-left .split-media { order: -1; }
+
+
+/* ── FEATURE BAND ───────────────────────────────────────── */
+/* Figma: Frame 4 (Design Principles). Dark full-width band; the
+   h2 and the cards in the reading column, 56px apart.
+     <section class="band" id="…">
+       <div class="band-inner">
+         <header class="section-head"><h2>…</h2></header>
+         <div class="band-cards">…feature cards…</div>
+       </div>
+     </section> */
+
+.band {
+  background: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+  padding-block: var(--section-space);
+}
+
+.band :is(h1, h2, h3, h4) {
+  color: var(--color-text-inverse);
+}
+
+.band-inner {
+  width: min(100% - 2 * var(--page-padding), var(--content-width));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-56);
+}
+
+/* Figma: 57 between cards, off the scale; 56 is used. */
+.band-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-56);
+}
+
+
+/* ── CASE HEADER ────────────────────────────────────────── */
+/* Opens every case study: the hero, then the outcomes row.
+     <header class="case-header">
+       <div class="case-hero">
+         <div class="case-hero-text">tags · h1 · lead</div>
+         <div class="case-hero-media"><figure>…</figure></div>
+       </div>
+       <div class="case-outcomes">…outcome items…</div>
+     </header>
+   The Section Layouts component also has a Role · Team ·
+   Timeline · Methods row; the project page doesn't, and uses a
+   Teamwork section with .two-col instead. */
+
+/* Same shape as a split panel: page padding, 80px between the
+   columns. The rule underneath runs edge to edge. */
+.case-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--space-80);
+  padding-inline: var(--page-padding);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+}
+
+.case-hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--space-64);
+}
+
+/* Tags, 28px, title, 20px, lead. The lead is heading/md. */
+.case-hero-text > .tags {
+  margin-bottom: var(--space-28);
+}
+
+.case-hero-text > h1 {
+  margin: 0 0 var(--space-20);
+  padding-bottom: var(--space-4);
+}
+
+.case-hero-text > p {
+  margin: 0;
+  font: var(--type-heading-md);
+}
+
+.case-hero-media {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--space-48);
+}
+
+.case-hero-media > figure {
+  margin: 0;
+}
+
+/* Outcome items share edges: no gap, each draws its own right
+   rule, and the row has a 3px rule underneath. */
+/* Each item has 32px of padding of its own, so the row's side
+   padding is 32 less: the numbers line up with the hero text. */
+.case-outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  padding-inline: calc(var(--page-padding) - var(--space-32));
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+}
+
+/* No rule after the last item. */
+.case-outcomes > :last-child {
+  border-right: none;
+}
+
+
+/* ── NEXT PROJECT ───────────────────────────────────────── */
+/* Figma: Next Case Study. Closes every case study. */
+
+.next-project {
+  width: min(100% - 2 * var(--page-padding), var(--content-width));
+  margin-inline: auto;
+  padding-block: var(--space-112) var(--space-96);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-48);
+}
+
+
+/* ── LISTING PAGE ───────────────────────────────────────── */
+/* Figma: Work Page (50:1389). A page title, then groups of cards,
+   in the reading column, 56px apart.
+     <main class="listing" id="main">
+       <h1>Work</h1>
+       <section class="stack-group" aria-labelledby="…">
+         <h2 class="entry-label" id="…">Group label</h2>
+         <ul class="case-stack" role="list">…cards…</ul>
+       </section>
+     </main>
+   Figma puts 52px between a group's label and its cards, off the
+   scale; 56 is used. 32px under the last row, as drawn. */
+
+.listing {
+  width: min(100% - 2 * var(--page-padding), var(--content-width));
+  margin-inline: auto;
+  padding-block: var(--space-40) var(--space-32);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-56);
+}
+
+.listing > h1 {
+  margin: 0;
+}
+
+.stack-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-56);
+}
+
+/* Explore draws its column 700 wide, not 836. */
+.listing--narrow {
+  width: min(100% - 2 * var(--page-padding), var(--narrow-width));
+}
+
+/* One column of Explore cards, 56px apart. */
+.explore-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-56);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Two columns, 32px apart; rows 48px apart. */
+.case-stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-48) var(--space-32);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+/* ── FULL-WIDTH SECTION ─────────────────────────────────── */
+/* Figma: About Page → Career Timeline, Selected Press. A section
+   that spans the page between the page padding, with its parts
+   stacked 24px apart and 112px above and below.
+     <section class="wide-section" aria-labelledby="…">
+       <h2 class="section-label" id="…">Career Timeline</h2>
+       …
+     </section> */
+
+.wide-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-112) var(--page-padding);
+}
+
+.wide-section > * {
+  margin: 0;
+}
+
+/* Selected Press: entries in two columns, 32px apart both ways. */
+.press-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-32);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+/* ── SMALL SCREENS (PROVISIONAL) ────────────────────────── */
+/* Two-column layouts stack, image first; vertical spacing drops
+   a step. Side padding needs nothing here: --page-padding is
+   already 20px at this width. The Figma mobile project
+   page (Screens → Project Page — Mobile) isn't applied yet. */
+
+@media (max-width: 768px) {
+  :root {
+    --section-space: var(--space-56);
+  }
+
+  .split,
+  .case-hero,
+  .two-col,
+  .case-stack,
+  .press-list {
+    grid-template-columns: 1fr;
+  }
+
+  .two-col {
+    gap: var(--space-48);
+  }
+
+  .split-media,
+  .case-hero-media {
+    order: -1;
+  }
+
+  .split-text {
+    padding-block: var(--space-48);
+  }
+
+  .split-text > * {
+    max-width: none;
+  }
+
+  /* Stacked: text full width, picture centered. */
+  .split-text,
+  .split--image-left .split-text {
+    align-items: stretch;
+  }
+
+  .split-media,
+  .split--image-left .split-media {
+    align-items: center;
+  }
+
+  .split-media,
+  .case-hero-media {
+    padding-block: var(--space-24) 0;
+  }
+
+  .case-hero-text {
+    padding-block: var(--space-40);
+  }
+
+  /* Stacked outcome items span the screen and pad themselves. */
+  .case-outcomes {
+    padding-inline: 0;
+  }
+
+  .band-cards {
+    gap: var(--space-40);
+  }
+
+  .next-project {
+    padding-block: var(--space-80) var(--space-64);
+  }
+
+  .wide-section {
+    padding-block: var(--space-64);
+  }
+}

@@ -1,0 +1,431 @@
+/* ============================================================
+   CONTENT
+   The pieces that go inside the section layouts (layout.css).
+   Figma: Components → 04 Site Components and the Building
+   Blocks of 05 Section Layouts.
+
+   One file rather than one per component: the site has no build
+   step, so every file is another <link> on every page, and these
+   are used together on every case study.
+
+   Class names match brutalist-css.css where a component already
+   existed (.tag, .entry, .entry-label, .box, .img-frame,
+   .outcome-item), so migrating pages need fewer markup changes.
+   ============================================================ */
+
+
+/* ── TEXT ───────────────────────────────────────────────── */
+
+/* Lead: a paragraph's opening sentence in body/lg (Geist Black),
+   then the rest of the paragraph in body/sm, a paragraph space
+   (20px) below it.
+   Figma: the Design Principle cards and the Prototype panel.
+     <p><strong class="lead">A pamphlet fits what's already in place.</strong>
+        Handed out as the leader introduces the garden…</p> */
+.lead {
+  display: block;
+  margin-bottom: var(--space-20);   /* same as the space between paragraphs */
+  font: var(--type-body-lg);
+}
+
+/* Body copy one step up, body/md. Figma: The Next Gen panel. */
+.body-md {
+  font: var(--type-body-md);
+}
+
+
+/* ── TAG ────────────────────────────────────────────────── */
+/* Figma: Tag / Outline and Tag / Filled. Used in the case header
+   and on case cards.
+     <ul class="tags" role="list"><li class="tag">UX Research</li>…</ul> */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-block;
+  padding: var(--space-4) var(--space-8);
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+  color: var(--color-text-primary);
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-default);
+  white-space: nowrap;
+}
+
+.tag--filled {
+  background: var(--color-accent-green);
+}
+
+
+/* ── SECTION LABEL ──────────────────────────────────────── */
+/* Figma: Section Label. The chapter line above a section's h2
+   ("01 — Context"), and above the next-project link. */
+
+.section-label {
+  margin: 0;
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+  color: var(--color-text-primary);
+}
+
+
+/* ── ENTRY ──────────────────────────────────────────────── */
+/* Figma: Entry and Entry Label. A label over a dithered 2px
+   rule, then body copy. One idea per entry.
+     <div class="entry">
+       <h3 class="entry-label">Entry label</h3>
+       <p>Body copy…</p>
+     </div> */
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.entry > * {
+  margin: 0;
+}
+
+/* Paragraphs in one entry are 20px apart (16 gap + 4). */
+.entry > p + p {
+  margin-top: var(--space-4);
+}
+
+.entry-label {
+  position: relative;
+  margin: 0;
+  /* 4px space, then the 2px rule, inside the label's box. */
+  padding-bottom: calc(var(--space-4) + var(--border-width-thin));
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+  color: var(--color-text-primary);
+}
+
+/* The rule is the dither pattern, 2px tall: a dotted line. */
+.entry-label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--border-width-thin);
+  background: var(--pattern-dither);
+}
+
+
+/* ── QUOTE ENTRY ────────────────────────────────────────── */
+/* Figma: Quote Entry. An entry with a blockquote in it, one per
+   person. Text sits 16px under the label like any entry; the
+   blockquote gets 32px on each side. */
+
+.quote-entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.quote-entry > * {
+  margin: 0;
+}
+
+.quote-entry > blockquote {
+  margin-block: var(--space-16);
+}
+
+.quote-entry > blockquote:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ── BLOCKQUOTE, ON DARK ────────────────────────────────── */
+/* Figma: Blockquote, Theme=On-dark. Automatic inside dark
+   sections; .blockquote--dark for anywhere else. */
+
+.blockquote--dark,
+:is(.band, .box--dark, .feature-card) blockquote {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+
+/* ── IMAGE FRAME ────────────────────────────────────────── */
+/* Figma: Image Frame. A 3px bordered image with a dithered
+   shadow 6px right and 10px down.
+     <div class="img-frame"><img src="…" alt="…"></div> */
+
+.img-frame {
+  position: relative;
+  isolation: isolate;          /* keeps the shadow behind this image only */
+  margin: 0;
+}
+
+.img-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-default);
+  background: var(--color-bg-page);
+}
+
+.img-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translate(6px, 10px);
+  background: var(--pattern-dither);
+  border-radius: var(--radius-default);
+}
+
+
+/* Portrait: a square photo at Figma's 474px, centered in its
+   column (About hero). */
+.img-frame.portrait {
+  width: min(100%, 29.625rem);
+  margin-inline: auto;
+}
+
+
+/* ── ACTIONS ────────────────────────────────────────────── */
+/* A row of buttons, 12px apart. In the About hero it sits 32px
+   under the intro. */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.case-hero-text > .actions {
+  margin-top: var(--space-32);
+}
+
+
+/* ── CREDIT ─────────────────────────────────────────────── */
+/* A photo source under a hero or split-panel image. Figma uses
+   the Section Label style here, 8px under the image, not the
+   Figcaption (which is for figure sections).
+     <figure>
+       <div class="img-frame">…</div>
+       <figcaption class="credit">Source: GreenThumb Facebook page</figcaption>
+     </figure> */
+
+figcaption.credit {
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  border: none;
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+  color: var(--color-text-primary);
+}
+
+/* The dither shadow hangs 10px below the frame; clear it. */
+.img-frame + figcaption.credit {
+  margin-top: calc(var(--space-8) + 10px);
+}
+
+
+/* ── RATIO METER ────────────────────────────────────────── */
+/* Figma: Ratio Meter. Shares against one axis on a green panel:
+   label, big value, then a dithered track with a black fill.
+   Set each fill's width with --w.
+     <figure class="ratio">
+       <div class="ratio-row" style="--w: 14%">
+         <p class="ratio-label">Share of New York City land Parks manages</p>
+         <p class="ratio-value">14%</p>
+         <div class="ratio-track"><div class="ratio-fill"></div></div>
+       </div>
+       …
+     </figure>
+   Figma's bottom padding is 21.6, off the scale; 24 is used. */
+
+.ratio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-28);
+  margin: 0;
+  padding: var(--space-32) var(--space-28) var(--space-24);
+  background: var(--color-accent-green);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-default);
+}
+
+.ratio-row > * {
+  margin: 0;
+  max-width: none;
+}
+
+.ratio-label {
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+}
+
+.ratio-value {
+  margin-top: var(--space-4);
+  font: var(--type-heading-xl);
+}
+
+.ratio-track {
+  height: var(--space-24);
+  margin-top: var(--space-8);
+  background: var(--pattern-dither);
+  border-radius: var(--radius-default);
+  overflow: hidden;
+}
+
+.ratio-fill {
+  height: 100%;
+  width: var(--w, 0%);
+  min-width: 3px;              /* 0.5% still shows */
+  background: var(--color-border-default);
+}
+
+
+/* 1-bit pixel art (the insight illustrations): scale without
+   smoothing so the pixel grid stays hard. */
+.img-frame.pixel-art img {
+  image-rendering: pixelated;
+}
+
+
+/* ── BOX ────────────────────────────────────────────────── */
+/* Figma: Box, Style=Default / Heavy / Dark. A bordered panel
+   that usually holds an entry label and body copy. */
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-default);
+}
+
+.box > * {
+  margin: 0;
+}
+
+.box--heavy {
+  border-width: var(--border-width-heavy);
+}
+
+.box--dark {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  border-color: var(--color-border-dark);
+}
+
+.box--dark :is(h1, h2, h3, h4, .entry-label) {
+  color: var(--color-text-inverse);
+}
+
+
+/* ── DARK SURFACES: the entry rule ──────────────────────── */
+/* The black dither disappears on black, so dark surfaces use a
+   white one. Not drawn in Figma; it keeps the dotted rule. */
+
+:is(.band, .box--dark, .feature-card) .entry-label::after {
+  background: repeating-conic-gradient(rgb(255 255 255 / 0.45) 0% 25%, transparent 0% 50%) 0 0 / 4px 4px;
+}
+
+
+/* ── OUTCOME ITEM ───────────────────────────────────────── */
+/* Figma: Outcome Item. Big number, then what it means, with a
+   3px rule on the right. Sits in .case-outcomes (layout.css).
+     <div class="outcome-item">
+       <p class="number">4</p>
+       <p class="label">Interviews…</p>
+     </div> */
+
+.outcome-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-40) var(--space-32);
+  background: var(--color-bg-page);
+  border-right: var(--border-width-default) solid var(--color-border-default);
+}
+
+.outcome-item > * {
+  margin: 0;
+  max-width: none;
+}
+
+.outcome-item .number {
+  font: var(--type-heading-xl);
+}
+
+.outcome-item .label {
+  font: var(--type-heading-md);
+}
+
+
+/* ── FEATURE CARD ───────────────────────────────────────── */
+/* Figma: Feature Card. Image, green heading, body on dark. Sits
+   in .band-cards (layout.css), 2–3 per band. */
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  background: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+}
+
+/* Figma: Panel Text in each card. 8px padding plus a 32px spacer
+   above the heading, 28px between heading and body. (The side
+   padding is 11 in Figma, off the scale; 12 is used.) */
+.feature-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-28);
+  padding: var(--space-40) var(--space-12) var(--space-8);
+}
+
+.feature-card-text > * {
+  margin: 0;
+}
+
+.feature-card h3 {
+  font: var(--type-heading-lg);
+  color: var(--color-accent-green);
+}
+
+
+/* ── NEXT LINK ──────────────────────────────────────────── */
+/* Figma: Next Link. Inside .next-project (layout.css), after a
+   .section-label.
+     <a class="next-link" href="…">Case Study Name →</a> */
+
+.next-link {
+  font: var(--type-heading-lg);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.next-link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-width-default);
+}
+
+
+/* ── SMALL SCREENS (PROVISIONAL) ────────────────────────── */
+/* Not in Figma yet. Outcome items stack, so their rule moves
+   from the right edge to the bottom. */
+
+@media (max-width: 768px) {
+  .outcome-item {
+    padding: var(--space-24) var(--page-padding);
+    border-right: none;
+    border-bottom: var(--border-width-default) solid var(--color-border-default);
+  }
+}

@@ -1,0 +1,112 @@
+/* ============================================================
+   NAV
+   Figma: Components → Global Nav (desktop) and the mobile
+   Project Page screen (bar with a Menu button). Markup comes
+   from js/site-nav.js.
+
+   Not in Figma, so provisional and kept minimal:
+   - hover and current page: the link turns from muted to primary
+   - the open mobile menu panel
+   ============================================================ */
+
+site-nav {
+  display: block;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 200;
+}
+
+/* The bar: page gray, 3px rule underneath, 72px tall,
+   home on the left and links on the right. */
+.site-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  min-height: var(--nav-height);
+  padding: var(--space-8) var(--page-padding);
+  background: var(--color-bg-page);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+}
+
+.site-nav a {
+  text-decoration: none;
+}
+
+/* Logo + name. Figma's gap is 9.6px, off the scale; 8 is used. */
+.site-nav-home {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font: var(--type-ui-nav);
+  letter-spacing: var(--type-ui-nav-tracking);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.site-nav-home img {
+  display: block;
+  height: 3rem;          /* 48px */
+  width: auto;
+}
+
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-20);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav-links a {
+  font: var(--type-ui-nav);
+  letter-spacing: var(--type-ui-nav-tracking);
+  color: var(--color-text-muted);
+}
+
+.site-nav-links a:hover,
+.site-nav-links a[aria-current="page"] {
+  color: var(--color-text-primary);
+}
+
+/* The Menu button is only for phone width. It's a regular
+   button from base.css, as in the Figma mobile screen. */
+.site-nav-toggle {
+  display: none;
+}
+
+
+/* ── PHONE WIDTH ────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .site-nav-toggle {
+    display: inline-block;
+  }
+
+  /* Open menu (provisional): a panel under the bar with the
+     links stacked, each a 48px tap target. */
+  .site-nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-8) var(--page-padding);
+    background: var(--color-bg-page);
+    border-bottom: var(--border-width-default) solid var(--color-border-default);
+  }
+
+  site-nav.is-open .site-nav-links {
+    display: flex;
+  }
+
+  .site-nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: var(--target-min);
+  }
+}

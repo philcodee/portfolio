@@ -1,0 +1,268 @@
+/* ============================================================
+   TABLE OF CONTENTS
+   Figma: Components → Cell — Table of Contents (216:241): the
+   spec note, TOC Link, Table of Contents — Web and — Mobile.
+   Markup comes from js/toc.js.
+
+   Not in the spec: the current section's line turning black in
+   the closed rail, and the closed box's distance from the top. The project page draws it 128px under the nav, off
+   the scale; 112 is used.
+   ============================================================ */
+
+.toc {
+  position: fixed;
+  z-index: 150;                      /* under the site nav (200) */
+  top: calc(var(--nav-height) + var(--space-112));
+  right: var(--space-20);
+}
+
+.toc h2 {
+  margin: 0;
+  font: var(--type-heading-md);
+}
+
+/* Tap outside to close: an invisible layer under the open card,
+   so the tap closes the list instead of hitting what's below. */
+.toc-scrim {
+  position: fixed;
+  inset: 0;
+}
+
+.toc-scrim[hidden] {
+  display: none;
+}
+
+
+/* ── CLOSED: a rail, one line per h2 ────────────────────── */
+
+.toc-toggle {
+  position: relative;                /* above the scrim */
+  display: block;
+  padding: 14px var(--space-12);
+  background: var(--color-bg-page);
+  color: inherit;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-default);
+}
+
+.toc-toggle:hover,
+.toc-toggle:active {
+  background: var(--color-bg-placeholder);
+}
+
+.toc-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: var(--space-24);
+}
+
+.toc-lines span {
+  display: block;
+  width: 14px;
+  height: var(--border-width-default);
+  background: var(--gray-40);
+  transition: background-color 200ms ease-out;
+}
+
+/* The section being read: its line turns black, and fades across
+   as you scroll from one section to the next. Not in the spec. */
+.toc-lines span.is-current {
+  background: var(--color-border-default);
+}
+
+.toc.is-open .toc-toggle {
+  display: none;
+}
+
+
+/* ── OPEN: the card ─────────────────────────────────────── */
+
+.toc-panel {
+  position: relative;                /* above the scrim */
+  width: 21.25rem;                   /* 340px */
+  max-height: calc(100vh - var(--nav-height) - var(--space-112) - var(--space-20));
+  overflow-y: auto;
+  padding: var(--space-16);
+  background: var(--color-bg-page);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-default);
+}
+
+.toc-panel[hidden] {
+  display: none;
+}
+
+.toc-handle {
+  display: none;                     /* phone only */
+}
+
+.toc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding-bottom: var(--space-8);
+}
+
+/* Figma: Button, Style=Secondary, Size=Arrow. */
+.toc-close {
+  flex-shrink: 0;
+  padding-inline: var(--space-12);
+}
+
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+/* ── TOC LINK ───────────────────────────────────────────── */
+/* Number (ui/label) and title (body/sm). Rows are 44px in both
+   the desktop card and the phone sheet. */
+
+.toc-list a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 2.75rem;               /* 44px */
+  padding: 10px var(--space-12) 10px var(--space-16);
+  border-radius: var(--radius-default);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.toc-num {
+  flex-shrink: 0;
+  font: var(--type-ui-label);
+  letter-spacing: var(--type-ui-label-tracking);
+  color: var(--color-text-muted);
+}
+
+.toc-label {
+  font: var(--type-body-sm);
+}
+
+.toc-list a:hover {
+  background: var(--color-bg-placeholder);
+}
+
+/* Focus and selected (the current section) look the same: green
+   with a 3px black outline and a semibold title. Replaces the
+   site's purple focus ring here. */
+.toc-list a:focus-visible,
+.toc-list a[aria-current] {
+  background: var(--color-accent-green);
+  outline: var(--border-width-default) solid var(--color-border-default);
+  outline-offset: calc(-1 * var(--border-width-default));
+}
+
+.toc-list a:focus-visible .toc-label,
+.toc-list a[aria-current] .toc-label {
+  font-weight: 600;
+}
+
+
+/* ── PHONE WIDTH: button and bottom sheet ───────────────── */
+
+@media (max-width: 768px) {
+  /* 56px button, 8px past the right margin. */
+  .toc {
+    top: auto;
+    right: calc(var(--page-padding) - var(--space-8));
+    bottom: var(--page-padding);
+  }
+
+  .toc-toggle,
+  .toc.is-open .toc-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+  }
+
+  /* Four lines, whatever the number of sections. */
+  .toc-lines {
+    gap: 6px;
+    width: 17px;
+  }
+
+  .toc-lines span {
+    width: 17px;
+  }
+
+  .toc-lines span:nth-child(n + 5) {
+    display: none;
+  }
+
+  /* Four fixed lines don't map to sections, so none is marked. */
+  .toc-lines span.is-current {
+    background: var(--gray-40);
+  }
+
+  /* Full-width sheet that slides up from the bottom edge, 3px
+     rule on top, no ×. */
+  .toc-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 70vh;
+    padding: 0 var(--page-padding) var(--space-20);
+    border: none;
+    border-top: var(--border-width-default) solid var(--color-border-default);
+    border-radius: 0;
+    transition: transform 250ms ease-out, display 250ms allow-discrete;
+  }
+
+  @starting-style {
+    .toc-panel {
+      transform: translateY(100%);
+    }
+  }
+
+  .toc-close {
+    display: none;
+  }
+
+  /* The handle is the Close button: full width, 44px tall, with
+     the grab bar in the middle. */
+  .toc-handle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 2.75rem;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+  }
+
+  .toc-handle:hover,
+  .toc-handle:active {
+    background: none;
+  }
+
+  .toc-handle::before {
+    content: '';
+    width: 40px;
+    height: 4px;
+    background: var(--gray-40);
+    border-radius: var(--radius-default);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc-panel,
+  .toc-lines span {
+    transition: none;
+  }
+}

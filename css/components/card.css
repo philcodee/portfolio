@@ -1,0 +1,139 @@
+/* ============================================================
+   CASE CARD
+   Figma: Spec → Landing / Case Card (50:1388), on the Work page
+   (50:1389). A project card that links to its case study:
+   title, a one-line description, tags pinned to the bottom, a
+   dither shadow 8px down and right.
+
+     <ul class="case-stack" role="list">
+       <li class="cs-card">
+         <a class="cs-card-inner" href="…">
+           <h3>Title</h3>
+           <p>Description.</p>
+           <div class="tags"><span class="tag">Tag</span>…</div>
+         </a>
+       </li>
+     </ul>
+
+   The <li> holds the shadow; the link is the card, so the card
+   can lift off its shadow on hover.
+
+   Figma values snapped to the spacing scale: 18 above the title
+   → 16, 10 below it → 8, 6.4 between tags → 8.
+   Not in Figma: the hover (the live site's: the card lifts 3px
+   and turns white), the 24px minimum space above the tags, and
+   everything under SMALL SCREENS.
+   ============================================================ */
+
+.cs-card {
+  position: relative;
+  isolation: isolate;          /* keeps the shadow behind this card */
+  display: flex;               /* the card fills the row's height */
+}
+
+.cs-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translate(var(--space-8), var(--space-8));
+  background: var(--pattern-dither);
+  border-radius: var(--radius-default);
+}
+
+.cs-card-inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 26rem;           /* 416px */
+  padding: var(--space-24);
+  background: var(--color-bg-page);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-default);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition: transform 150ms ease-out, background-color 150ms ease-out;
+}
+
+.cs-card-inner h3 {
+  margin: var(--space-16) 0 var(--space-8);
+  font: var(--type-body-xl);
+}
+
+.cs-card-inner p {
+  margin: 0;
+  max-width: none;
+  font: var(--type-body-md);
+  color: var(--color-text-muted);
+}
+
+/* Tags sit at the bottom of the card, however short the text. */
+.cs-card-inner .tags {
+  margin-top: auto;
+  padding-top: var(--space-24);
+}
+
+/* Hover and keyboard focus: the card lifts off its shadow by the
+   border's width and turns white. */
+.cs-card-inner:hover,
+.cs-card-inner:focus-visible {
+  transform: translate(calc(-1 * var(--border-width-default)), calc(-1 * var(--border-width-default)));
+  background: var(--color-bg-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-card-inner {
+    transition: none;
+  }
+}
+
+
+/* ── SMALL SCREENS (PROVISIONAL) ────────────────────────── */
+/* One column (set in layout.css); the card is as tall as its
+   content. */
+
+@media (max-width: 768px) {
+  .cs-card-inner {
+    min-height: 0;
+  }
+}
+
+
+/* ============================================================
+   EXPLORE CARD
+   Figma: Explore Card, on the Explore page (150:2043). A framed
+   screenshot, then a title (body/lg) and a line of description
+   (body/md), 8px apart. The title sits 8px below the frame's
+   dither shadow, which hangs 10px under the picture.
+
+     <ul class="explore-stack" role="list">
+       <li class="explore-card">
+         <div class="img-frame"><img src="…" alt="…"></div>
+         <h3>Title</h3>
+         <p>Description.</p>
+       </li>
+     </ul>
+
+   In Figma the cards don't link anywhere yet.
+   ============================================================ */
+
+.explore-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.explore-card > .img-frame {
+  margin-bottom: 10px;         /* the shadow's drop, so the gap starts below it */
+}
+
+.explore-card > h3 {
+  margin: 0;
+  font: var(--type-body-lg);
+}
+
+.explore-card > p {
+  margin: 0;
+  max-width: none;
+  font: var(--type-body-md);
+}

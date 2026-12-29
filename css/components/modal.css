@@ -1,0 +1,96 @@
+/* ============================================================
+   MODAL
+   Full-screen frame for live demos, built by /frame-modal.js.
+   Not in Figma: this is the old modal's layout and behavior,
+   moved onto the new tokens. The close button uses the base
+   button styles.
+   ============================================================ */
+
+.iframe-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  flex-direction: column;
+  background: var(--color-bg-surface);
+}
+
+.iframe-modal.is-open { display: flex; }
+
+/* Same bar as the nav and lightbox: page gray, 3px rule. */
+.iframe-modal-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: var(--nav-height);
+  padding: var(--space-8) var(--page-padding);
+  background: var(--color-bg-page);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+}
+
+.iframe-modal-close {
+  flex-shrink: 0;
+}
+
+.iframe-modal-body {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.iframe-modal-body iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border: none;
+}
+
+
+/* ── EMBEDDED DEMO ON THE PAGE ──────────────────────────── */
+/* An iframe demo inside a page. On phones a tap layer covers it:
+   tapping opens the demo in the modal instead of trapping the
+   page's scroll inside the small frame. */
+
+.iframe-clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.iframe-clip > iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.iframe-tap-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .iframe-tap-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: var(--space-12);
+    cursor: pointer;
+  }
+
+  .iframe-tap-label {
+    padding: var(--space-4) var(--space-12);
+    font: var(--type-ui-label);
+    letter-spacing: var(--type-ui-label-tracking);
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+    border-radius: var(--radius-default);
+    pointer-events: none;
+  }
+}
