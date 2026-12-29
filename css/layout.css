@@ -385,11 +385,6 @@ body.nav-open {
   gap: var(--space-56);
 }
 
-/* Explore draws its column 700 wide, not 836. */
-.listing--narrow {
-  width: min(100% - 2 * var(--page-padding), var(--narrow-width));
-}
-
 /* One column of Explore cards, 56px apart. */
 .explore-stack {
   display: flex;
@@ -412,23 +407,33 @@ body.nav-open {
 
 
 /* ── FULL-WIDTH SECTION ─────────────────────────────────── */
-/* Figma: About Page → Career Timeline, Selected Press. A section
-   that spans the page between the page padding, with its parts
-   stacked 24px apart and 112px above and below.
+/* Figma: About Page → Career Timeline, Selected Press. Parts
+   stacked 24px apart, 112px above and below, in the same 836px
+   reading column as the case studies. (Figma draws these 1216
+   wide; every page shares the case-study width instead. The
+   timeline chart alone breaks out: see timeline.css.)
      <section class="wide-section" aria-labelledby="…">
        <h2 class="section-label" id="…">Career Timeline</h2>
        …
      </section> */
 
 .wide-section {
+  width: min(100% - 2 * var(--page-padding), var(--content-width));
+  margin-inline: auto;
+  padding-block: var(--space-112);
   display: flex;
   flex-direction: column;
   gap: var(--space-24);
-  padding: var(--space-112) var(--page-padding);
 }
 
 .wide-section > * {
   margin: 0;
+}
+
+/* Full width: the section runs to the page padding on both sides
+   instead of stopping at 836 (the About page). */
+.wide-section--full {
+  width: calc(100% - 2 * var(--page-padding));
 }
 
 /* Selected Press: entries in two columns, 32px apart both ways. */

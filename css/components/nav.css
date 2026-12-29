@@ -38,16 +38,15 @@ site-nav {
 .site-nav-home {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-8);
-  font: var(--type-ui-nav);
-  letter-spacing: var(--type-ui-nav-tracking);
+  gap: var(--space-16);
+  font: var(--type-body-lg);   /* the name; the links stay ui/nav */
   color: var(--color-text-primary);
   white-space: nowrap;
 }
 
 .site-nav-home img {
   display: block;
-  height: 3rem;          /* 48px */
+  height: 3.5rem;        /* 56px: the most the 72px bar holds inside its 8px padding */
   width: auto;
 }
 

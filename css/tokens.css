@@ -205,7 +205,6 @@
      390 → 20, 1440 → 72, 1720 → 86, 2560 → 128. */
 
   --content-width: 52.25rem;                /* 836px: the reading column; headings, text and figures */
-  --narrow-width:  43.75rem;                /* 700px: the Explore page's column */
   --page-padding:  clamp(var(--space-20), 5vw, var(--space-160));
   --section-space: var(--space-80);
   --nav-height:    4.5rem;                  /* 72px   */

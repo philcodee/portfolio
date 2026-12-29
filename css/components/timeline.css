@@ -389,19 +389,33 @@
 }
 
 
-/* ── SMALL SCREENS (PROVISIONAL) ────────────────────────── */
-/* The chart keeps its desktop width and scrolls sideways; the
-   detail panel stacks. */
+/* ── WIDTH ──────────────────────────────────────────────── */
+/* The chart is drawn 1216 wide, too wide for the 836px column,
+   so it breaks out: up to 1216, centered on the column, never
+   closer to the screen edge than the page padding. Screens too
+   narrow for 1216 scroll it sideways. The rest of the section
+   stays in the column. */
 
 .timeline-scroll {
+  align-self: center;                        /* centered on the column, overflowing both sides */
+  width: min(100vw - 2 * var(--page-padding), 76rem);
   overflow-x: auto;
 }
 
-@media (max-width: 1100px) {
-  .timeline {
-    min-width: 68rem;                        /* 1088px */
-  }
+/* In a full-width section the chart already has the room: it
+   fills the section. */
+.wide-section--full .timeline-scroll {
+  align-self: stretch;
+  width: auto;
 }
+
+.timeline {
+  min-width: 76rem;                          /* 1216px */
+}
+
+
+/* ── SMALL SCREENS (PROVISIONAL) ────────────────────────── */
+/* The detail panel stacks. */
 
 @media (max-width: 768px) {
   .tl-detail {
